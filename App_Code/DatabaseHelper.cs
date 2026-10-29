@@ -12,9 +12,9 @@ public sealed class DatabaseHelper : IDisposable
 
     public DatabaseHelper()
     {
-        var setting = ConfigurationManager.ConnectionStrings["MyDatabase"];
+        var setting = ConfigurationManager.ConnectionStrings["ConnectionString"];
         if (setting == null)
-            throw new InvalidOperationException("Missing MyDatabase in Web.config.");
+            throw new InvalidOperationException("Missing ConnectionString in Web.config.");
         connection = new SqlConnection(setting.ConnectionString);
         connection.Open();
     }
