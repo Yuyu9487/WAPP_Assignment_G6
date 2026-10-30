@@ -1,0 +1,57 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="siteMaster.master.cs" Inherits="siteMaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>LongDuit</title>
+
+    <style>
+        body{
+            background-color:antiquewhite
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"/>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <%--share bar--%>
+        <asp:Panel ID="panel_bar" runat="server" BackColor="Black" Height="65px" Width="100%" Style="border-radius:40px; display:flex; align-items:center; justify-content:space-between; padding:0 40px; box-sizing:border-box;">
+
+            <%--logo icon--%>
+            <asp:Image ID="logo_longduit" runat="server" ImageUrl="images/longduit%20logo.jpeg" Width="110px" Height="45px"/>
+
+            <%-- Navigation Links --%>
+            <div style="display:flex; align-items:center; gap:50px;">
+
+                <%--HyperLink brief --%>
+                <asp:HyperLink ID="hyperlink_brief" runat="server" NavigateUrl="~/Web_Brief.aspx" Text="Brief" ForeColor="White"/>
+
+                <%--hyperlink about us --%>
+                <asp:HyperLink ID="hyperlink_aboutUs" runat="server" NavigateUrl="~/Web_About.aspx" Text="About Us" ForeColor="White"/>
+
+                <%--HyperLink sign up benefits --%>
+                <asp:HyperLink ID="hyperlink_signupBenefits" runat="server" NavigateUrl="~/Web_Benefits.aspx" Text="Sign Up Benefits" ForeColor="White" />
+
+                <%--hyperlink dashboard--%>
+                <asp:HyperLink ID="hyperlink_dashboard" runat="server" NavigateUrl="~/Web_Dashboard.aspx" Text="Dashboard" ForeColor="White"/>
+
+                </div>
+
+             <%--hyperlink to sign up icon--%>
+             <asp:HyperLink ID="profile_icon" runat="server" NavigateUrl="~/Web_signUp.aspx">
+
+                <asp:Image ID="signup_icon" runat="server" ImageUrl="images/signin_icon.png" Width="40px" Height="40px" Style="object-fit:contain;" />
+
+             </asp:HyperLink>
+
+        </asp:Panel>
+
+        <%--each page's individual content--%>
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+
+    </form>
+</body>
+</html>
