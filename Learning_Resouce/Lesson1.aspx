@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="dataTest.aspx.cs" Inherits="Admin_adminTest" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Lesson1.aspx.cs" Inherits="Learning_Resouce_Lesson1" %>
 
 <!DOCTYPE html>
 
