@@ -23,7 +23,7 @@
             Join our community and learn financial literacy through engaging games, simulations, and interactive tools. </p>
             <p style="width: 679px; font-size:20px">
                 Start your journey to financial freedom today!</p>
-        <asp:Button ID="button_startlearning" runat="server" OnClick="Button1_Click" Text="Start Learning" Height="64px" style="margin-left: 45px; border-radius:20px" Width="260px" />
+        <asp:Button ID="button_startlearning" runat="server" OnClick="Button1_Click" Text="Start Learning" PostBackUrl="~/Web_register.aspx" Height="64px" style="margin-left: 45px; border-radius:20px" Width="260px" />
 
 
         <asp:Button ID="button_viewCourse" runat="server" Text="View Course" Width="260px" Height="64px" style="margin-left: 30px; border-radius:20px"/>

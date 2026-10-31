@@ -32,7 +32,7 @@
             <h2 style="font-size:26px;">First Visit?</h2>
             <p style="font-size:17px; line-height:1.4; text-align:justify;">Create a free LongDuit account to start learning about interest in a simple and practical way. Access lessons, complete quizzes, and track your progress through your personal dashboard.</p>
 
-            <asp:Button ID="btn_create" runat="server" Text="Create an Account" Width="180px" Height="38px" BackColor="Black" ForeColor="White" Style="border:none; cursor:pointer; align-self:center; margin-top:25px"/>
+            <asp:Button ID="btn_create" runat="server" Text="Create an Account" PostBackUrl="web_register.aspx" Width="180px" Height="38px" BackColor="Black" ForeColor="White" Style="border:none; cursor:pointer; align-self:center; margin-top:25px"/>
         </div>
 
     </asp:Panel>
