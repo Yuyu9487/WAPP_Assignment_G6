@@ -20,7 +20,7 @@
                 <li><a href="SqlClientDelete_Example.aspx">Removing Data in a Table with SqlClient</a></li>
             </ul>
             
-            <a href="Trace.aspx">Creating a Web Form with Page-Level Tracing</a>
+            <a href="Trace.aspx">Creating a Web Form with Page-Level Tracing </a>
         </div>
     </form>
 </body>
