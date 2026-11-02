@@ -15,15 +15,18 @@
             <asp:TextBox ID="txt_email" runat="server" placeholder="Email" Width="100%" Style="border:1px solid #ccc; border-radius:20px; padding:12px; margin-bottom:20px;" />
 
             <%--text box password--%>
-            <asp:TextBox ID="txt_password" runat="server" placeholder="Password" Width="100%" Style="border:1px solid #ccc; border-radius:20px; padding:12px; margin-bottom:20px;" />
+            <asp:TextBox ID="txt_password" runat="server" placeholder="Password" TextMode="Password" Width="100%" Style="border:1px solid #ccc; border-radius:20px; padding:12px; margin-bottom:20px;" />
 
             <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:65px;">
 
                 <%--hyperlink reset password--%>
                 <asp:HyperLink ID="hyperlink_reset" runat="server" NavigateUrl="web_reset.aspx" Text="Reset your password" ForeColor="Black" />
                 
-                <%--button next--%>
-                <asp:Button ID="btn_signIn" runat="server" Text="Sign In" Width="108px" Height="38px" BackColor="Black" ForeColor="White" />
+                <%--button sign in--%>
+                <asp:Button ID="btn_signIn" runat="server" Text="Sign In" OnClick="btn_signin_Click" Width="108px" Height="38px" BackColor="Black" ForeColor="White" />
+
+                <%--login message label--%>
+                <asp:Label ID="lbl_loginMessage" runat="server" ForeColor="Red"/>
             </div>
         </div>
 
