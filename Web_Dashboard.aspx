@@ -43,27 +43,11 @@
             </div>
         </div>
 
-        <%--Edit Email--%>
-        <h3>Edit Email</h3>
-
-        <asp:TextBox ID="txt_editEmail" runat="server" TextMode="Email" placeholder="New Email"/>
-        <asp:TextBox ID="txt_email" runat="server" TextMode="Password" placeholder="Current Password" />
-        <asp:Button ID="btn_saveEmail" runat="server" Text="Save Email" OnClick="btn_saveEmail_Click" />
-        <asp:Label ID="lbl_emailMessage" runat="server" ForeColor="Red" />
-
-        <%--Edit Password--%>
-        <h3>Edit Password</h3>
-
-        <asp:TextBox ID="txt_currentPassword" runat="server" TextMode="Password" placeholder="Current Password"/>
-        <asp:TextBox ID="txt_newPassword" runat="server" TextMode="Password" placeholder="Confirm New Password" />
-        <asp:Button ID="btn_savePassword" runat="server" Text="Save Password" OnClick="btn_savePassword_Click" />
-        <asp:Label ID="lbl_passwordMessage" runat="server" ForeColor="Red" />
-
         <%--email--%>
         <h3>Email</h3>
 
         <div style="display:flex; align-items:center; gap:100px;">
-            <asp:Label ID="lbl_email_profile" runat="server" Text="*********" />
+            <asp:Label ID="lbl_email_profile" runat="server" Text="***" />
             <asp:Button ID="Button1" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" />
         </div>
 
@@ -71,7 +55,7 @@
         <h3>Password</h3>
 
         <div style="display:flex; align-items:center; gap:100px;">
-            <asp:Label ID="lbl_name_profile" runat="server" Text="*********" />
+            <asp:Label ID="lbl_name_profile" runat="server" Text="***" />
             <asp:Button ID="lbl_password_profile" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" />
         </div>
     </asp:Panel>
