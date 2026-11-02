@@ -190,6 +190,18 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    // Question: fetch all choices and the correct letter for one course, in display order
+    public DataTable GetQuestionsByCourse(int CourseId)
+    {
+        DataTable questions = new DataTable();
+        using (SqlCommand cmd = Command(
+            "SELECT [QuestionsID], [QuestionText], [OptionA], [OptionB], [OptionC], [OptionD], [Answer] FROM dbo.Question WHERE [CourseId] = @CourseId ORDER BY [QuestionsID]",
+            P("@CourseId", SqlDbType.Int, CourseId)))
+        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+            adapter.Fill(questions);
+        return questions;
+    }
+
     // Question: add (returns new identity ID)
     public int AddQuestion(int CourseId, string QuestionText, string OptionA, string OptionB, string OptionC, string OptionD, string Answer)
     {
