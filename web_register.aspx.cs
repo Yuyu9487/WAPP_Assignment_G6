@@ -47,6 +47,8 @@ public partial class web_register : System.Web.UI.Page
                 string passwordHash = PasswordHasher.Hash(password);
                 db.AddUser(name, email, passwordHash, "Student");
                 lbl_message.Text = "Registration successful! You can now log in.";
+                Response.Redirect("~/Web_signUp.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
         catch(System.Data.SqlClient.SqlException ex)

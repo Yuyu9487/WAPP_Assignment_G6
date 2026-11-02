@@ -47,7 +47,7 @@
         <h3>Email</h3>
 
         <div style="display:flex; align-items:center; gap:100px;">
-            <asp:Label ID="Label1" runat="server" Text="*********" />
+            <asp:Label ID="lbl_email_profile" runat="server" Text="*********" />
             <asp:Button ID="Button1" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" />
         </div>
 
