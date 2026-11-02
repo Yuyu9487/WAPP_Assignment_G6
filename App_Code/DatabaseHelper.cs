@@ -312,4 +312,31 @@ public sealed class DatabaseHelper : IDisposable
         }
     }
 
+    public int UpdateUserEmail(int userId, string newEmail)
+    {
+        return Execute("UPDATE dbo.[User] SET [Email] = @NewEmail WHERE [UserId] = @UserId",
+            P("@NewEmail", SqlDbType.NVarChar, newEmail, 100),
+            P("@UserId", SqlDbType.Int, userId));
+    }
+
+    public int UpdateUserPassword(int userId, string passwordHash)
+    {
+        return Execute("UPDATE dbo.[User] SET [Password] = @NewPassword WHERE [UserId] = @UserId",
+            P("@NewPassword", SqlDbType.NVarChar, passwordHash, 255),
+            P("@UserId", SqlDbType.Int, userId));
+    }
+
+    public DataTable GetUserByID(int userId)
+    {
+        using(SqlCommand cmd = Command("SELECT UserId, Name, Email, [Password], [Role] FROM dbo.[User] WHERE UserId=@UserId", P("@UserId", SqlDbType.Int, userId)))
+        {
+            using(SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+            {
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                return dt;
+            }
+        }
+    }
+
 }
