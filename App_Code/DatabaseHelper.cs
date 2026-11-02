@@ -262,24 +262,23 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+
     // UserAnswer: add (returns new identity ID)
-    public int AddUserAnswer(int QuestionId, int UserId, string EnteredAnswer, int Attempt)
+    public int AddUserAnswer(int QuestionId, int UserId, string EnteredAnswer)
     {
-        return Insert("INSERT INTO dbo.UserAnswer ([QuestionId], [UserId], [EnteredAnswer], [Attempt]) VALUES (@QuestionId, @UserId, @EnteredAnswer, @Attempt); SELECT CAST(SCOPE_IDENTITY() AS int);",
+        return Insert("INSERT INTO dbo.UserAnswer ([QuestionId], [UserId], [EnteredAnswer]) VALUES (@QuestionId, @UserId, @EnteredAnswer); SELECT CAST(SCOPE_IDENTITY() AS int);",
             P("@QuestionId", SqlDbType.Int, QuestionId),
             P("@UserId", SqlDbType.Int, UserId),
-            P("@EnteredAnswer", SqlDbType.Char, EnteredAnswer, 1),
-            P("@Attempt", SqlDbType.Int, Attempt));
+            P("@EnteredAnswer", SqlDbType.Char, EnteredAnswer, 1));
     }
 
     // UserAnswer: update (returns affected row count)
-    public int UpdateUserAnswer(int id, int QuestionId, int UserId, string EnteredAnswer, int Attempt)
+    public int UpdateUserAnswer(int id, int QuestionId, int UserId, string EnteredAnswer)
     {
-        return Execute("UPDATE dbo.UserAnswer SET [QuestionId] = @QuestionId, [UserId] = @UserId, [EnteredAnswer] = @EnteredAnswer, [Attempt] = @Attempt WHERE [UserAnswerId] = @Id",
+        return Execute("UPDATE dbo.UserAnswer SET [QuestionId] = @QuestionId, [UserId] = @UserId, [EnteredAnswer] = @EnteredAnswer WHERE [UserAnswerId] = @Id",
             P("@QuestionId", SqlDbType.Int, QuestionId),
             P("@UserId", SqlDbType.Int, UserId),
             P("@EnteredAnswer", SqlDbType.Char, EnteredAnswer, 1),
-            P("@Attempt", SqlDbType.Int, Attempt),
             P("@Id", SqlDbType.Int, id));
     }
 
@@ -287,32 +286,6 @@ public sealed class DatabaseHelper : IDisposable
     public int DeleteUserAnswer(int id)
     {
         return Execute("DELETE FROM dbo.UserAnswer WHERE [UserAnswerId] = @Id",
-            P("@Id", SqlDbType.Int, id));
-    }
-
-    // Score: add (returns new identity ID)
-    public int AddScore(int CourseId, int UserId, int ScoreAmount)
-    {
-        return Insert("INSERT INTO dbo.Score ([CourseId], [UserId], [ScoreAmount]) VALUES (@CourseId, @UserId, @ScoreAmount); SELECT CAST(SCOPE_IDENTITY() AS int);",
-            P("@CourseId", SqlDbType.Int, CourseId),
-            P("@UserId", SqlDbType.Int, UserId),
-            P("@ScoreAmount", SqlDbType.Int, ScoreAmount));
-    }
-
-    // Score: update (returns affected row count)
-    public int UpdateScore(int id, int CourseId, int UserId, int ScoreAmount)
-    {
-        return Execute("UPDATE dbo.Score SET [CourseId] = @CourseId, [UserId] = @UserId, [ScoreAmount] = @ScoreAmount WHERE [ScoreId] = @Id",
-            P("@CourseId", SqlDbType.Int, CourseId),
-            P("@UserId", SqlDbType.Int, UserId),
-            P("@ScoreAmount", SqlDbType.Int, ScoreAmount),
-            P("@Id", SqlDbType.Int, id));
-    }
-
-    // Score: delete (returns affected row count)
-    public int DeleteScore(int id)
-    {
-        return Execute("DELETE FROM dbo.Score WHERE [ScoreId] = @Id",
             P("@Id", SqlDbType.Int, id));
     }
 

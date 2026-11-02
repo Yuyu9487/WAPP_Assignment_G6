@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -24,7 +25,6 @@ public partial class createTestData : System.Web.UI.Page
                         // This resets curriculum and associated progress only.
                         // User, Badge and HaveBadge data are left untouched.
                         Execute(connection, transaction, "DELETE FROM dbo.UserAnswer;");
-                        Execute(connection, transaction, "DELETE FROM dbo.Score;");
                         Execute(connection, transaction, "DELETE FROM dbo.Question;");
                         Execute(connection, transaction, "DELETE FROM dbo.Course;");
                         Execute(connection, transaction, "DELETE FROM dbo.Lesson;");
