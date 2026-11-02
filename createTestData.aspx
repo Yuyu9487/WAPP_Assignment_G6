@@ -9,7 +9,7 @@
        User accounts and badges are preserved. Back up first.</p>
     <asp:Button ID="btnSeed" runat="server" Text="Replace with 120 Questions"
         OnClick="btnSeed_Click"
-        OnClientClick="return confirm('Replace all current lessons, courses, questions AND delete existing scores and answers?');" />
+        OnClientClick="return confirm('Replace all current lessons, courses, questions AND and answers?');" />
     <p><asp:Label ID="statusLabel" runat="server" /></p>
 </form>
 </body>

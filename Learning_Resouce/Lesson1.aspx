@@ -1,6 +1,14 @@
+
 <%@ Page Language="C#" %>
+<%@ Import Namespace="System.Collections.Generic" %>
 <%
     int courseIdStart = 1;
+    int userId = 0;
+    bool isLoggedIn = Session["UserId"] != null &&
+                      Int32.TryParse(Convert.ToString(Session["UserId"]), out userId) && userId > 0;
+    if (!isLoggedIn) userId = 0;
+    // Guests can practise; only signed-in students persist their answers to SQL Server.
+    Dictionary<int, string> completedAnswers = new Dictionary<int, string>();
     string[] optionColumns = { "OptionA", "OptionB", "OptionC", "OptionD" };
     System.Data.DataTable[] questions = new System.Data.DataTable[3];
     string questionLoadError = null;
@@ -27,6 +35,36 @@
         catch
         {
             questionLoadError = "Quiz questions could not be loaded from the database. Please check the database setup and try again.";
+        }
+    }
+    if (questionLoadError == null)
+    {
+        try
+        {
+            if (isLoggedIn)
+            {
+                completedAnswers = PlayerProgress.GetCompletedAnswers(userId, courseIdStart, courseIdStart + 2);
+            }
+            else
+            {
+                // Preserve the existing guest behaviour using temporary Session values.
+                for (int c = 0; c < questions.Length; c++)
+                    for (int q = 0; q < questions[c].Rows.Count; q++)
+                    {
+                        string key = "lessonQuizCorrect_" + (courseIdStart + c) + "_" + q;
+                        string saved = Convert.ToString(Session[key]);
+                        if (!String.IsNullOrEmpty(saved))
+                        {
+                            int id = Convert.ToInt32(questions[c].Rows[q]["QuestionsID"]);
+                            completedAnswers[id] = saved;
+                        }
+                    }
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Trace.TraceError(ex.ToString());
+            questionLoadError = "Unable to load saved quiz progress. Please try again.";
         }
     }
     int activeCourse = 0;
@@ -66,8 +104,8 @@
                 }
                 else if (submittedAction == "next")
                 {
-                    string completedQuestionKey = "lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + postedQuestion;
-                    if (Session[completedQuestionKey] != null)
+                    int nextQuestionId = Convert.ToInt32(questions[activeCourse].Rows[postedQuestion]["QuestionsID"]);
+                    if (completedAnswers.ContainsKey(nextQuestionId))
                         questionIndex = postedQuestion + 1;
                 }
                 else if (submittedAction == "show")
@@ -92,7 +130,28 @@
                         currentSelectedLetter = selectedLetter;
                         questionIndex = answeredIndex;
                         if (wasCorrect)
-                            Session["lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + answeredIndex] = selectedLetter;
+                        {
+                            int answeredQuestionId = Convert.ToInt32(questions[activeCourse].Rows[answeredIndex]["QuestionsID"]);
+                            if (isLoggedIn)
+                            {
+                                try
+                                {
+                                    PlayerProgress.SaveCorrectAnswer(userId, answeredQuestionId, selectedLetter);
+                                    completedAnswers[answeredQuestionId] = selectedLetter;
+                                }
+                                catch (Exception ex)
+                                {
+                                    System.Diagnostics.Trace.TraceError(ex.ToString());
+                                    wasCorrect = false;
+                                    questionLoadError = "Your answer could not be saved. Please try again.";
+                                }
+                            }
+                            else
+                            {
+                                Session["lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + answeredIndex] = selectedLetter;
+                                completedAnswers[answeredQuestionId] = selectedLetter;
+                            }
+                        }
                     }
                 }
             }
@@ -103,7 +162,9 @@
     System.Data.DataRow currentQuestion = currentQuestionCount > 0 && questionIndex < currentQuestionCount ? questions[activeCourse].Rows[questionIndex] : null;
     if (!hasSubmitted && currentQuestionCount > 0 && questionIndex < currentQuestionCount)
     {
-        string completedAnswer = Convert.ToString(Session["lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + questionIndex]);
+        int visibleQuestionId = Convert.ToInt32(questions[activeCourse].Rows[questionIndex]["QuestionsID"]);
+        string completedAnswer = completedAnswers.ContainsKey(visibleQuestionId)
+            ? completedAnswers[visibleQuestionId] : "";
         if (!String.IsNullOrEmpty(completedAnswer))
         {
             currentSelectedLetter = completedAnswer;
@@ -204,6 +265,7 @@
                 <div class="eyebrow">Lesson 1 · Course <%= activeCourse + 1 %> of 3</div>
                 <h1>Introduction to Simple Interest</h1>
                 <p class="intro">Study each course tutorial and complete its 10 questions. Continue to the next course without leaving Lesson 1.</p>
+                <p class="intro"><%= isLoggedIn ? "Signed in: correct answers are saved to your account." : "Guest mode: answers are saved only during this browser session. Sign in to save permanently." %></p>
             </div>
             <aside class="course-panel">
                 <span class="panel-label">Course <%= activeCourse + 1 %></span>
