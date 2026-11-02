@@ -6,6 +6,11 @@
 <head runat="server">
     <title>Admin Manage Users</title>
     <link href="Admin.css" rel="stylesheet" />
+    <style type="text/css">
+        .auto-style1 {
+            width: 77px;
+        }
+    </style>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -38,21 +43,46 @@
                 </asp:GridView>
                 <br />
 
-                <asp:Panel ID="EditPanel" runat="server" CssClass ="card" BackColor="#333399" BorderColor="#000066" BorderStyle="Solid" BorderWidth="4px">
+                <asp:Panel ID="EditPanel" runat="server" CssClass ="card" BackColor="#333399" BorderColor="#000066" BorderStyle="Solid" BorderWidth="4px" HorizontalAlign="Center">
                     <h2>Edit User</h2>
-                    <asp:Label ID="IdLabel" runat="server" Text="User ID: " Width="25%" ForeColor="White"></asp:Label>
-                    <asp:Label ID="NameLabel" runat="server" Text="User Name: " ForeColor="White"></asp:Label>
-                    <br />
-                    <asp:TextBox ID="IdText" runat="server" Width="26%" BorderStyle="Solid"></asp:TextBox>
-                    <asp:TextBox ID="NameText" runat="server" style="margin-bottom: 0px" Width="73%" BorderStyle="Solid"></asp:TextBox>
-                    <br />
-                    <asp:Label ID="AddressLabel" runat="server" Text="Address: " Width="100%" ForeColor="White"></asp:Label>
-                    <asp:TextBox ID="AddressText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
-                    <br />
-                    <asp:Label ID="RoleLabel" runat="server" Text="Role: " Width="100%" ForeColor="White"></asp:Label>
-                    <asp:TextBox ID="RoleText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
-
-                    <asp:Button ID="EditSubmit" runat="server" Text="Submit" />
+                    <table border="0" style="width: 96%">
+                        <tr>
+                            <td style="width: 20%">User ID</td>
+                            <td>:</td>
+                            <td style="width: 80%">
+                                <asp:TextBox ID="IdText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%">User Name</td>
+                            <td>:</td>
+                            <td style="width: 80%">
+                                <asp:TextBox ID="NameText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%">User Role</td>
+                            <td>:</td>
+                            <td style="width: 80%">
+                                <asp:TextBox ID="RoleText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%">User Email</td>
+                            <td>:</td>
+                            <td style="width: 80%">
+                                <asp:TextBox ID="EmailText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%"></td>
+                            <td></td>
+                            <td style="width: 80%">
+                                <asp:Button ID="EditResetButton" runat="server" Text="Reset" />
+                                <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" />
+                            </td>
+                        </tr>
+                    </table>
                 </asp:Panel>
                 
             </div>
