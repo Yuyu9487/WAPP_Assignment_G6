@@ -14,6 +14,7 @@ public partial class Web_Dashboard : System.Web.UI.Page
         {
             //redirect to sign in page
             Response.Redirect("~/Web_signUp.aspx");
+            Context.ApplicationInstance.CompleteRequest();
             return;
 
         }
@@ -21,6 +22,8 @@ public partial class Web_Dashboard : System.Web.UI.Page
         {
             //display user info
             lbl_welcomeName.Text = Session["UserName"].ToString() + "!";
+            lbl_username_profile.Text = Session["UserName"].ToString();
+            lbl_email_profile.Text = Session["UserEmail"].ToString();
         }
     }
 }

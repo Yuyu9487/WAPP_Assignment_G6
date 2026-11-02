@@ -48,6 +48,7 @@
 
                 <asp:Image ID="signup_icon" runat="server" ImageUrl="images/signin_icon.png" Width="40px" Height="40px" Style="object-fit:contain;" />
 
+                <asp:Button ID="btn_logOut" runat="server" Text="Log Out" Width="85px" Height="38px" Visible="false" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" OnClick="btn_logOut_Click" />
              </asp:HyperLink>
 
         </asp:Panel>
