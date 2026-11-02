@@ -139,56 +139,64 @@ public sealed class DatabaseHelper : IDisposable
     }
 
     // Lesson: add (returns new identity ID)
-    public int AddLesson(string Name, int Difficulty, string ImagePath)
+
+    // Lesson: add (returns new identity ID)
+    public int AddLesson(string Name)
     {
-        return Insert("INSERT INTO dbo.Lesson ([Name], [Difficulty], [ImagePath]) VALUES (@Name, @Difficulty, @ImagePath); SELECT CAST(SCOPE_IDENTITY() AS int);",
-            P("@Name", SqlDbType.NVarChar, Name, 100),
-            P("@Difficulty", SqlDbType.Int, Difficulty),
-            P("@ImagePath", SqlDbType.NVarChar, ImagePath, 255));
+        return Insert(
+            "INSERT INTO dbo.Lesson ([Name]) VALUES (@Name); " +
+            "SELECT CAST(SCOPE_IDENTITY() AS int);",
+            P("@Name", SqlDbType.NVarChar, Name, 100));
     }
 
     // Lesson: update (returns affected row count)
-    public int UpdateLesson(int id, string Name, int Difficulty, string ImagePath)
+    public int UpdateLesson(int id, string Name)
     {
-        return Execute("UPDATE dbo.Lesson SET [Name] = @Name, [Difficulty] = @Difficulty, [ImagePath] = @ImagePath WHERE [LessonId] = @Id",
+        return Execute(
+            "UPDATE dbo.Lesson SET [Name] = @Name WHERE [LessonId] = @Id",
             P("@Name", SqlDbType.NVarChar, Name, 100),
-            P("@Difficulty", SqlDbType.Int, Difficulty),
-            P("@ImagePath", SqlDbType.NVarChar, ImagePath, 255),
             P("@Id", SqlDbType.Int, id));
     }
 
     // Lesson: delete (returns affected row count)
     public int DeleteLesson(int id)
     {
-        return Execute("DELETE FROM dbo.Lesson WHERE [LessonId] = @Id",
+        return Execute(
+            "DELETE FROM dbo.Lesson WHERE [LessonId] = @Id",
             P("@Id", SqlDbType.Int, id));
     }
 
     // Course: add (returns new identity ID)
-    public int AddCourse(int LessonId, string Title, string Description)
+    public int AddCourse(int LessonId, string Title)
     {
-        return Insert("INSERT INTO dbo.Course ([LessonId], [Title], [Description]) VALUES (@LessonId, @Title, @Description); SELECT CAST(SCOPE_IDENTITY() AS int);",
+        return Insert(
+            "INSERT INTO dbo.Course ([LessonId], [Title]) " +
+            "VALUES (@LessonId, @Title); " +
+            "SELECT CAST(SCOPE_IDENTITY() AS int);",
             P("@LessonId", SqlDbType.Int, LessonId),
-            P("@Title", SqlDbType.NVarChar, Title, 100),
-            P("@Description", SqlDbType.NVarChar, Description, 500));
+            P("@Title", SqlDbType.NVarChar, Title, 100));
     }
 
     // Course: update (returns affected row count)
-    public int UpdateCourse(int id, int LessonId, string Title, string Description)
+    public int UpdateCourse(int id, int LessonId, string Title)
     {
-        return Execute("UPDATE dbo.Course SET [LessonId] = @LessonId, [Title] = @Title, [Description] = @Description WHERE [CourseId] = @Id",
+        return Execute(
+            "UPDATE dbo.Course " +
+            "SET [LessonId] = @LessonId, [Title] = @Title " +
+            "WHERE [CourseId] = @Id",
             P("@LessonId", SqlDbType.Int, LessonId),
             P("@Title", SqlDbType.NVarChar, Title, 100),
-            P("@Description", SqlDbType.NVarChar, Description, 500),
             P("@Id", SqlDbType.Int, id));
     }
 
     // Course: delete (returns affected row count)
     public int DeleteCourse(int id)
     {
-        return Execute("DELETE FROM dbo.Course WHERE [CourseId] = @Id",
+        return Execute(
+            "DELETE FROM dbo.Course WHERE [CourseId] = @Id",
             P("@Id", SqlDbType.Int, id));
     }
+
 
     // Question: fetch all choices and the correct letter for one course, in display order
     public DataTable GetQuestionsByCourse(int CourseId)
@@ -236,14 +244,15 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
-    // HaveBadge: add (returns new identity ID)
-    public int AddHaveBadge(int UserId, int BadgeId, DateTime Date)
+    // HaveBadge: add with the current web-server time (returns new identity ID)
+    public int AddHaveBadge(int UserId, int BadgeId)
     {
         return Insert("INSERT INTO dbo.HaveBadge ([UserId], [BadgeId], [Date]) VALUES (@UserId, @BadgeId, @Date); SELECT CAST(SCOPE_IDENTITY() AS int);",
             P("@UserId", SqlDbType.Int, UserId),
             P("@BadgeId", SqlDbType.Int, BadgeId),
-            P("@Date", SqlDbType.DateTime2, Date));
+            P("@Date", SqlDbType.DateTime2, DateTime.Now));
     }
+
 
     // HaveBadge: update (returns affected row count)
     public int UpdateHaveBadge(int id, int UserId, int BadgeId, DateTime Date)
