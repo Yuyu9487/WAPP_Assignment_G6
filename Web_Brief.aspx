@@ -25,7 +25,6 @@
                 Start your journey to financial freedom today!</p>
         <asp:Button ID="button_startlearning" runat="server" Text="Start Learning" PostBackUrl="~/Web_register.aspx" Height="64px" style="margin-left: 45px; border-radius:20px" Width="260px" />
 
-        <asp:Button ID="button_learningResource" runat="server" Text="View Resources" PostBackUrl="~/Learning_Resouce/LearningResource.aspx" Height="64px" style="margin-left: 45px; border-radius:20px" Width="260px" />
 
 
         
