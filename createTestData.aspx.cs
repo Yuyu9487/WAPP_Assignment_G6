@@ -1,4 +1,5 @@
 ﻿
+
 using System;
 using System.Configuration;
 using System.Data;
@@ -107,6 +108,8 @@ public partial class createTestData : System.Web.UI.Page
                                 command.ExecuteNonQuery();
                             }
                         }
+                        SeedBadges(connection, transaction);
+
                         transaction.Commit();
                     }
                     catch
@@ -116,7 +119,10 @@ public partial class createTestData : System.Web.UI.Page
                     }
                 }
             }
-            statusLabel.Text = "Success! Added 4 lessons, 12 courses and 120 questions.";
+            AddDemoUsers(); // create missing users
+            GrantRegistrationBadges(); // give badge 1 only, without duplicates
+
+            statusLabel.Text = "Success! Set up 4 lessons, 12 courses, 120 questions, 6 badges and 3 demo users with First Step badges.";
         }
         catch (Exception ex)
         {
@@ -130,6 +136,78 @@ public partial class createTestData : System.Web.UI.Page
             cmd.ExecuteNonQuery();
     }
 
+    // Create/update the six predefined badges; preserve existing HaveBadge links.
+    // BadgeId is explicit because 1 = the registration badge.
+    private static void SeedBadges(SqlConnection connection, SqlTransaction transaction)
+    {
+        string[] titles = {
+            "First Step", "So Simple!", "Compounding Champion",
+            "Monthly Savings Master", "Future Planner", "Conqueror of Courses"
+        };
+        string[] descriptions = {
+            "Register an account.",
+            "Complete all Simple Interest courses.",
+            "Complete all Compound Interest courses.",
+            "Complete all Growing Savings with Monthly Deposits courses.",
+            "Complete all Future Value courses.",
+            "Complete all 12 courses across the four lessons."
+        };
+
+        Execute(connection, transaction, "SET IDENTITY_INSERT dbo.Badge ON;");
+        try
+        {
+            using (SqlCommand cmd = new SqlCommand(@"
+                IF EXISTS (SELECT 1 FROM dbo.Badge WHERE BadgeId = @Id)
+                    UPDATE dbo.Badge SET Title = @Title, Description = @Description WHERE BadgeId = @Id;
+                ELSE
+                    INSERT INTO dbo.Badge (BadgeId, Title, Description)
+                    VALUES (@Id, @Title, @Description);", connection, transaction))
+            {
+                cmd.Parameters.Add("@Id", SqlDbType.Int);
+                cmd.Parameters.Add("@Title", SqlDbType.NVarChar, 100);
+                cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500);
+
+                for (int i = 0; i < titles.Length; i++)
+                {
+                    cmd.Parameters["@Id"].Value = i + 1;
+                    cmd.Parameters["@Title"].Value = titles[i];
+                    cmd.Parameters["@Description"].Value = descriptions[i];
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+        finally
+        {
+            Execute(connection, transaction, "SET IDENTITY_INSERT dbo.Badge OFF;");
+        }
+    }
+
+    // Grant First Step to the three demo accounts
+    private static void GrantRegistrationBadges()
+    {
+        var setting = ConfigurationManager.ConnectionStrings["ConnectionString"];
+        using (SqlConnection conn = new SqlConnection(setting.ConnectionString))
+        {
+            conn.Open();
+            using (SqlCommand cmd = new SqlCommand(@"
+                INSERT INTO dbo.HaveBadge (UserId, BadgeId, [Date])
+                SELECT u.UserId, 1, @Now
+                FROM dbo.[User] u
+                WHERE u.Email IN (@Email1, @Email2, @Email3)
+                  AND NOT EXISTS (
+                      SELECT 1 FROM dbo.HaveBadge hb
+                      WHERE hb.UserId = u.UserId AND hb.BadgeId = 1
+                  );", conn))
+            {
+                cmd.Parameters.Add("@Now", SqlDbType.DateTime2).Value = DateTime.Now;
+                cmd.Parameters.Add("@Email1", SqlDbType.NVarChar, 100).Value = "kaw@gmail.com";
+                cmd.Parameters.Add("@Email2", SqlDbType.NVarChar, 100).Value = "guan@gmail.com";
+                cmd.Parameters.Add("@Email3", SqlDbType.NVarChar, 100).Value = "yuyu@gmail.com";
+                cmd.ExecuteNonQuery();
+            }
+        }
+    }
+
     private class CourseData
     {
         public int Id, LessonId;
@@ -137,6 +215,30 @@ public partial class createTestData : System.Web.UI.Page
         public CourseData(int id, int lessonId, string title)
         { Id = id; LessonId = lessonId; Title = title; }
     }
+    private void AddDemoUsers()
+    {
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            if (!db.UserExists("kaw@gmail.com"))
+            {
+                db.AddUser("kaw", "kaw@gmail.com",
+                    PasswordHasher.Hash("123456789012"), "Student");
+            }
+
+            if (!db.UserExists("guan@gmail.com"))
+            {
+                db.AddUser("guan", "guan@gmail.com",
+                    PasswordHasher.Hash("123456789012"), "Student");
+            }
+
+            if (!db.UserExists("yuyu@gmail.com"))
+            {
+                db.AddUser("yuyu", "yuyu@gmail.com",
+                    PasswordHasher.Hash("123456789012"), "Student");
+            }
+        }
+    }
+
 
     private static CourseData[] GetCourses()
     {

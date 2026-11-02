@@ -5,11 +5,10 @@
 <body>
 <form id="form1" runat="server">
     <h2>Insert Curriculum Data</h2>
-    <p>This replaces existing lessons, courses, questions, scores and user answers.
-       User accounts and badges are preserved. Back up first.</p>
-    <asp:Button ID="btnSeed" runat="server" Text="Replace with 120 Questions"
+    <p>Generate Data? (Only run once)</p>
+    <asp:Button ID="btnSeed" runat="server" Text="Generate!"
         OnClick="btnSeed_Click"
-        OnClientClick="return confirm('Replace all current lessons, courses, questions AND and answers?');" />
+        OnClientClick="return confirm('Are you sure?');" />
     <p><asp:Label ID="statusLabel" runat="server" /></p>
 </form>
 </body>
