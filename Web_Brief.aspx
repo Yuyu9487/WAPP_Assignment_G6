@@ -26,7 +26,7 @@
         <asp:Button ID="button_startlearning" runat="server" OnClick="Button1_Click" Text="Start Learning" PostBackUrl="~/Web_register.aspx" Height="64px" style="margin-left: 45px; border-radius:20px" Width="260px" />
 
 
-        <asp:Button ID="button_viewCourse" runat="server" Text="View Course" Width="260px" Height="64px" style="margin-left: 30px; border-radius:20px"/>
+        
 
     </div>
 

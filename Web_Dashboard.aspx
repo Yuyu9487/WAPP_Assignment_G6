@@ -6,7 +6,7 @@
     <asp:Panel ID="panel_dashboard" runat="server" Style="background-color:#CAD3DB; border-radius: 35px; padding:30px 25px; margin: 30px 15px;">
     <h3>My Dashboard</h3>
         <%--dashboard change name --%>
-        <h1 style="font-size: 40px; font-weight:normal;"> Welcome Back, <asp:Label ID="lbl_welcomeName" runat="server" Text="Guan" /></h1>
+        <h1 style="font-size: 40px; font-weight:normal;"> Welcome Back, <asp:Label ID="lbl_welcomeName" runat="server" /></h1>
 
         <p style="font-size:18px; margin-top:30px;">Your financial learning journey starts here!</p>
 

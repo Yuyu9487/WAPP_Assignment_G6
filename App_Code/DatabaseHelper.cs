@@ -304,4 +304,18 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    //sign in by using email
+    public DataTable GetDataTable(string email)
+    {
+        using (SqlCommand cmd = Command("SELECT UserId, Name, Email, [Password] " + "FROM dbo.[User] WHERE Email=@Email", P("@Email", SqlDbType.NVarChar, email, 100)))
+        {
+            using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+            {
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                return dt;
+            }
+        }
+    }
+
 }

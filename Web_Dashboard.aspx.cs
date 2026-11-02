@@ -9,6 +9,18 @@ public partial class Web_Dashboard : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        //check whether the user is signed in
+        if (Session["UserId"] == null)
+        {
+            //redirect to sign in page
+            Response.Redirect("~/Web_signUp.aspx");
+            return;
 
+        }
+        if(!IsPostBack)
+        {
+            //display user info
+            lbl_welcomeName.Text = Session["UserName"].ToString() + "!";
+        }
     }
 }
