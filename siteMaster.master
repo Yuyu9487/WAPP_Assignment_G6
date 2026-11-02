@@ -38,6 +38,9 @@
                 <%--hyperlink dashboard--%>
                 <asp:HyperLink ID="hyperlink_dashboard" runat="server" NavigateUrl="~/Web_Dashboard.aspx" Text="Dashboard" ForeColor="White"/>
 
+                <%--hyperlink resources--%>
+                <asp:HyperLink ID="hyperlink_resources" runat="server" NavigateUrl="~/Learning_Resouce/LearningResource.aspx" Text="Resources" ForeColor="White"/>
+
                 </div>
 
              <%--hyperlink to sign up icon--%>
