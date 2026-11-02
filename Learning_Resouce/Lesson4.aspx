@@ -1,150 +1,53 @@
-<%@ Page Language="C#" %>
+<%@ Page Language="C#" MasterPageFile="~/siteMaster.master" ResponseEncoding="utf-8" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 <%
-    int courseIdStart = 10;
-    string[] optionColumns = { "OptionA", "OptionB", "OptionC", "OptionD" };
-    System.Data.DataTable[] questions = new System.Data.DataTable[3];
-    string questionLoadError = null;
+    // Lesson-specific content remains here; quiz logic lives in App_Code/LessonQuizState.cs.
     string[] courseNames = { "Understanding Future Value", "Calculating Future Value", "Planning With Future Value" };
     string[] courseDescriptions = {
         "Distinguish present and future value, and see how time and growth affect money.",
         "Use annual and monthly compounding to calculate a future value.",
         "Work backward from a goal and compare future-value projections carefully."
     };
-
-    if (questionLoadError == null)
-    {
-        try
-        {
-            using (DatabaseHelper db = new DatabaseHelper())
-            {
-                for (int i = 0; i < questions.Length; i++)
-                    questions[i] = db.GetQuestionsByCourse(courseIdStart + i);
-            }
-            for (int i = 0; i < questions.Length; i++)
-                if (questions[i] == null || questions[i].Rows.Count == 0)
-                    questionLoadError = "No quiz questions were found in the database. Please use the learning test-data setup first.";
-        }
-        catch
-        {
-            questionLoadError = "Quiz questions could not be loaded from the database. Please check the database setup and try again.";
-        }
-    }
-    int activeCourse = 0;
-    int questionIndex = 0;
-    int answeredCourse = -1;
-    int answeredIndex = -1;
-    bool wasCorrect = false;
-    bool hasSubmitted = false;
-    bool showAnswer = false;
-    bool isContinuing = false;
-    string currentSelectedLetter = null;
-    if (Request.HttpMethod == "GET")
-    {
-        int requestedCourse;
-        if (Int32.TryParse(Request.QueryString["course"], out requestedCourse) && requestedCourse >= 1 && requestedCourse <= courseNames.Length)
-            activeCourse = requestedCourse - 1;
-    }
-    else if (Request.HttpMethod == "POST")
-    {
-        int postedCourse;
-        int postedQuestion;
-        string submittedAction = Request.Form["action"];
-        if (Int32.TryParse(Request.Form["course"], out postedCourse) && postedCourse >= 0 && postedCourse < courseNames.Length)
-        {
-            activeCourse = postedCourse;
-            if (submittedAction == "continue" && postedCourse < courseNames.Length - 1)
-            {
-                activeCourse = postedCourse + 1;
-                isContinuing = true;
-            }
-            else if (questionLoadError == null && Int32.TryParse(Request.Form["question"], out postedQuestion) && postedQuestion >= 0 && postedQuestion < questions[activeCourse].Rows.Count)
-            {
-                if (submittedAction == "previous")
-                {
-                    questionIndex = Math.Max(0, postedQuestion - 1);
-                }
-                else if (submittedAction == "next")
-                {
-                    string completedQuestionKey = "lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + postedQuestion;
-                    if (Session[completedQuestionKey] != null)
-                        questionIndex = postedQuestion + 1;
-                }
-                else if (submittedAction == "show")
-                {
-                    hasSubmitted = true;
-                    showAnswer = true;
-                    answeredCourse = activeCourse;
-                    answeredIndex = postedQuestion;
-                    questionIndex = postedQuestion;
-                }
-                else if (submittedAction == "check")
-                {
-                    int postedAnswer;
-                    if (Int32.TryParse(Request.Form["answer"], out postedAnswer) && postedAnswer >= 0 && postedAnswer < 4)
-                    {
-                        hasSubmitted = true;
-                        answeredCourse = activeCourse;
-                        answeredIndex = postedQuestion;
-                        string selectedLetter = ((char)(65 + postedAnswer)).ToString();
-                        string expectedLetter = Convert.ToString(questions[activeCourse].Rows[answeredIndex]["Answer"]).Trim().ToUpperInvariant();
-                        wasCorrect = selectedLetter == expectedLetter;
-                        currentSelectedLetter = selectedLetter;
-                        questionIndex = answeredIndex;
-                        if (wasCorrect)
-                            Session["lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + answeredIndex] = selectedLetter;
-                    }
-                }
-            }
-        }
-    }
-    int currentQuestionCount = questionLoadError == null && questions[activeCourse] != null ? questions[activeCourse].Rows.Count : 0;
-    bool courseComplete = currentQuestionCount > 0 && questionIndex >= currentQuestionCount;
-    System.Data.DataRow currentQuestion = currentQuestionCount > 0 && questionIndex < currentQuestionCount ? questions[activeCourse].Rows[questionIndex] : null;
-    if (!hasSubmitted && currentQuestionCount > 0 && questionIndex < currentQuestionCount)
-    {
-        string completedAnswer = Convert.ToString(Session["lessonQuizCorrect_" + (courseIdStart + activeCourse) + "_" + questionIndex]);
-        if (!String.IsNullOrEmpty(completedAnswer))
-        {
-            currentSelectedLetter = completedAnswer;
-            wasCorrect = true;
-            hasSubmitted = true;
-            answeredCourse = activeCourse;
-            answeredIndex = questionIndex;
-        }
-    }
-    string feedbackCorrectLetter = "";
-    string feedbackCorrectOption = "";
-    if (answeredCourse >= 0 && answeredIndex >= 0 && questions[answeredCourse] != null && answeredIndex < questions[answeredCourse].Rows.Count)
-    {
-        System.Data.DataRow feedbackQuestion = questions[answeredCourse].Rows[answeredIndex];
-        feedbackCorrectLetter = Convert.ToString(feedbackQuestion["Answer"]).Trim().ToUpperInvariant();
-        int feedbackOptionIndex = feedbackCorrectLetter.Length == 1 ? feedbackCorrectLetter[0] - 65 : -1;
-        if (feedbackOptionIndex >= 0 && feedbackOptionIndex < optionColumns.Length)
-            feedbackCorrectOption = Convert.ToString(feedbackQuestion[optionColumns[feedbackOptionIndex]]);
-    }
+    LessonQuizState quiz = new LessonQuizState(Request, Session, 10, 5);
+    int activeCourse = quiz.ActiveCourse;
+    int questionIndex = quiz.QuestionIndex;
+    int answeredCourse = quiz.AnsweredCourse;
+    int answeredIndex = quiz.AnsweredIndex;
+    bool wasCorrect = quiz.WasCorrect;
+    bool hasSubmitted = quiz.HasSubmitted;
+    bool showAnswer = quiz.ShowAnswer;
+    bool isContinuing = quiz.IsContinuing;
+    bool isLoggedIn = quiz.IsLoggedIn;
+    bool badgeAwarded = quiz.BadgeAwarded;
+    bool allCoursesBadgeAwarded = quiz.AllCoursesBadgeAwarded;
+    bool courseComplete = quiz.CourseComplete;
+    string questionLoadError = quiz.QuestionLoadError;
+    string currentSelectedLetter = quiz.CurrentSelectedLetter;
+    string feedbackCorrectLetter = quiz.FeedbackCorrectLetter;
+    string feedbackCorrectOption = quiz.FeedbackCorrectOption;
+    int currentQuestionCount = quiz.CurrentQuestionCount;
+    string[] optionColumns = quiz.OptionColumns;
+    System.Data.DataRow currentQuestion = quiz.CurrentQuestion;
 %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <title>Lesson 4: Future Value</title>
-    <style>
+
+<style>
         * { box-sizing: border-box; }
-        body { margin: 0; padding: 28px; background: #f4f7fb; color: #243247; font-family: Arial, sans-serif; }
-        main { max-width: 1100px; margin: 0 auto; padding: 42px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px #17365d12; }
+        .lesson-page { margin: 0; padding: 28px; background: #f4f7fb; color: #243247; font-family: Arial, sans-serif; }
+        .lesson-page main { max-width: 1100px; margin: 0 auto; padding: 42px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px #17365d12; }
         .eyebrow, .panel-label { color: #65809b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
         .hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; padding-bottom: 30px; border-bottom: 1px solid #e2eaf2; }
-        h1 { margin: 10px 0 14px; color: #1e5b91; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
+        .lesson-page h1 { margin: 10px 0 14px; color: #1e5b91; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
         .intro { max-width: 680px; margin: 0; color: #53677e; font-size: 1.08rem; line-height: 1.65; }
         .course-panel { min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid #cfe2f5; border-radius: 12px; background: linear-gradient(145deg, #edf6ff, #f7fbff); }
         .course-panel strong { margin: 10px 0 6px; color: #174f80; font-size: 1.25rem; }
         .course-panel span:last-child { color: #53677e; line-height: 1.5; }
         .lesson-content { padding: 28px 0; }
-        h2 { margin: 0 0 14px; color: #243b56; font-size: 1.55rem; }
+        .lesson-page h2 { margin: 0 0 14px; color: #243b56; font-size: 1.55rem; }
         .lesson-content p { max-width: 900px; color: #53677e; font-size: 1rem; line-height: 1.7; }
-        ul { margin: 14px 0 0; padding-left: 24px; color: #3f536a; line-height: 1.8; }
+        .lesson-page ul { margin: 14px 0 0; padding-left: 24px; color: #3f536a; line-height: 1.8; }
         .lesson-note { padding: 28px; border: 1px solid #dce7f1; border-radius: 12px; background: #fff; }
-        .lesson-note > h2 { margin-bottom: 22px; }
+        .lesson-note > .lesson-page h2 { margin-bottom: 22px; }
         .note-section { margin-top: 24px; }
         .note-section h3 { margin: 0 0 10px; color: #1e5b91; font-size: 1.2rem; }
         .note-section p { max-width: 100%; margin: 8px 0; color: #3f536a; line-height: 1.65; overflow-wrap: anywhere; }
@@ -167,7 +70,7 @@
         .lesson-note th { background: #edf4fa; color: #243b56; }
         .lesson-note tbody tr:nth-child(even) { background: #f8fbfe; }
         .question-panel { padding: 26px 28px; border: 1px solid #cfe2f5; border-radius: 12px; background: #f3f8fe; scroll-margin-top: 20px; }
-        .question-panel h2 { margin: 8px 0 10px; }
+        .question-panel .lesson-page h2 { margin: 8px 0 10px; }
         .question-panel > p { margin: 0 0 16px; color: #53677e; line-height: 1.6; }
         .question-progress { height: 8px; margin: 20px 0 8px; overflow: hidden; border-radius: 99px; background: #e2ebf4; }
         .question-progress span { display: block; height: 100%; border-radius: inherit; background: #3b82d0; }
@@ -195,17 +98,21 @@
         .back-link { color: #1769aa; font-weight: 700; text-decoration: none; }
         .back-link:hover { text-decoration: underline; }
         .page-nav form { margin: 0; }
-        @media (max-width: 720px) { body { padding: 14px; } main { padding: 26px 22px; } .hero { grid-template-columns: 1fr; gap: 22px; } .course-panel { min-height: 130px; } }
+        @media (max-width: 720px) { .lesson-page { padding: 14px; } .lesson-page main { padding: 26px 22px; } .hero { grid-template-columns: 1fr; gap: 22px; } .course-panel { min-height: 130px; } }
         @media (max-width: 480px) { .page-nav { align-items: stretch; flex-direction: column; } .page-nav .continue-button { width: 100%; } .quiz-actions { align-items: stretch; flex-direction: column; } .quiz-actions button { width: 100%; } }
     </style>
-</head>
-<body>
+
+<div class="lesson-page">
+
     <main>
+        <input type="hidden" name="course" value="<%= activeCourse %>" />
+        <input type="hidden" name="question" value="<%= questionIndex %>" />
         <header class="hero" id="course-top">
             <div>
                 <div class="eyebrow">Lesson 4 | Course <%= activeCourse + 1 %> of 3</div>
                 <h1><%= Server.HtmlEncode(courseNames[activeCourse]) %></h1>
                 <p class="intro">Learn how money can grow over time, calculate future values, and plan toward a financial goal. Each course includes a tutorial and 10 practice questions.</p>
+                <p class="intro"><%= isLoggedIn ? "Signed in: correct answers are saved to your account." : "Guest mode: progress is only saved for this browser session." %></p>
             </div>
             <aside class="course-panel">
                 <span class="panel-label">Course <%= activeCourse + 1 %></span>
@@ -350,9 +257,7 @@
                 <div class="progress-copy">Question <%= questionIndex + 1 %> of <%= currentQuestionCount %></div>
                 <div class="question-number">Question <%= questionIndex + 1 %></div>
                 <h3><%= Server.HtmlEncode(Convert.ToString(currentQuestion["QuestionText"])) %></h3>
-                <form class="question-options" method="post" action="Lesson4.aspx#quick-review">
-                    <input type="hidden" name="course" value="<%= activeCourse %>" />
-                    <input type="hidden" name="question" value="<%= questionIndex %>" />
+                <div class="question-options">
                     <% for (int i = 0; i < 4; i++) { %>
                         <label><input type="radio" name="answer" value="<%= i %>" <%= currentSelectedLetter == ((char)(65 + i)).ToString() ? "checked=\"checked\"" : "" %> <%= wasCorrect ? "disabled=\"disabled\"" : "" %> required="required" /><span><span class="choice-letter"><%= (char)('A' + i) %>.</span> <%= Server.HtmlEncode(Convert.ToString(currentQuestion[optionColumns[i]])) %></span></label>
                     <% } %>
@@ -362,11 +267,23 @@
                         <button class="answer-button show-answer-button" type="submit" name="action" value="show" formnovalidate="formnovalidate">Show answer</button>
                     </div>
                     <% } %>
-                </form>
+                </div>
             <% } else { %>
                 <div class="completion" role="status">
                     <h3>Course <%= activeCourse + 1 %> complete!</h3>
                     <% if (activeCourse < 2) { %><p>You answered all 10 questions correctly. Continue to Course <%= activeCourse + 2 %> below.</p><% } else { %><p>You completed all three monthly-deposit savings courses. Great work!</p><% } %>
+                </div>
+            <% } %>
+            <% if (badgeAwarded) { %>
+                <div class="completion" role="status" style="margin-top:18px;">
+                    <h3>Badge unlocked: Future Planner</h3>
+                    <p>You've correctly answered all 30 questions across this lesson's three courses!</p>
+                </div>
+            <% } %>
+            <% if (allCoursesBadgeAwarded) { %>
+                <div class="completion" role="status" style="margin-top:18px;">
+                    <h3>Badge unlocked: Completed All Courses</h3>
+                    <p>You've completed all 12 courses across the four lessons!</p>
                 </div>
             <% } %>
             <% if (hasSubmitted && answeredCourse == activeCourse) { %>
@@ -383,12 +300,10 @@
                 </div>
             <% } %>
             <% if (!courseComplete && String.IsNullOrEmpty(questionLoadError)) { %>
-                <form class="question-navigation" method="post" action="Lesson4.aspx#quick-review">
-                    <input type="hidden" name="course" value="<%= activeCourse %>" />
-                    <input type="hidden" name="question" value="<%= questionIndex %>" />
-                    <button class="answer-button" type="submit" name="action" value="previous" <% if (questionIndex == 0) { %>disabled="disabled"<% } %>>Previous question</button>
-                    <button class="answer-button" type="submit" name="action" value="next" <% if (!wasCorrect) { %>disabled="disabled"<% } %>><% if (questionIndex == currentQuestionCount - 1) { %>Finish course<% } else { %>Next question<% } %></button>
-                </form>
+                <div class="question-navigation">
+                    <button class="answer-button" type="submit" name="action" value="previous" formnovalidate="formnovalidate" <% if (questionIndex == 0) { %>disabled="disabled"<% } %>>Previous question</button>
+                    <button class="answer-button" type="submit" name="action" value="next" formnovalidate="formnovalidate" <% if (!wasCorrect) { %>disabled="disabled"<% } %>><% if (questionIndex == currentQuestionCount - 1) { %>Finish course<% } else { %>Next question<% } %></button>
+                </div>
             <% } %>
         </section>
 
@@ -401,19 +316,20 @@
                 <a class="back-link" href="Lesson3.aspx">&larr; Back to Lesson 3</a>
             <% } %>
             <% if (questionLoadError == null && courseComplete && activeCourse < 2) { %>
-                <form method="post" action="Lesson4.aspx#course-top">
-                    <input type="hidden" name="course" value="<%= activeCourse %>" />
-                    <button class="continue-button" type="submit" name="action" value="continue">Go to Course <%= activeCourse + 2 %> &rarr;</button>
-                </form>
+                <div class="course-continue">
+                    <button class="continue-button" type="submit" name="action" value="continue" formnovalidate="formnovalidate">Go to Course <%= activeCourse + 2 %> &rarr;</button>
+                </div>
             <% } else if (questionLoadError == null && courseComplete) { %>
                 <a class="continue-button" href="LearningResource.aspx">Finish and return to resources</a>
             <% } else if (questionLoadError == null && activeCourse == 2) { %>
                 <a class="continue-button" href="LearningResource.aspx">Finish and return to resources</a>
             <% } else if (questionLoadError == null) { %>
-                <a class="continue-button" href="#quick-review">Go to Course <%= activeCourse + 2 %> &rarr;</a>
+                <a class="continue-button" href="Lesson4.aspx?course=<%= activeCourse + 2 %>#course-top">Go to Course <%= activeCourse + 2 %> &rarr;</a>
             <% } %>
         </nav>
     </main>
     <% if (hasSubmitted || isContinuing) { %><script>window.addEventListener('load', function () { var target = document.getElementById('<%= isContinuing ? "course-content" : "quick-review" %>'); if (target) { target.scrollIntoView(); } });</script><% } %>
-</body>
-</html>
+
+</div>
+
+</asp:Content>
