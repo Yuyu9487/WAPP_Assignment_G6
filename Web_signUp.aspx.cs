@@ -48,13 +48,22 @@ public partial class signUp : System.Web.UI.Page
                 //verify entered password
                 if (PasswordHasher.Verify(password, storedHash))
                 {
+                    int userId = Convert.ToInt32(user["UserId"]);
+
                     //sign in successful
                     Session["UserId"] = Convert.ToInt32(user["UserId"]);
 
                     Session["UserName"] = user["Name"].ToString();
 
                     Session["UserEmail"] = user["Email"].ToString();
-
+                    try
+                    {
+                        BadgeProgress.TryAwardFirstStepBadge(userId);
+                    }
+                    catch (Exception badgeEx)
+                    {
+                        System.Diagnostics.Trace.TraceError("First Step badge: " + badgeEx);
+                    }
                     //go to dashboard
                     Response.Redirect("~/Web_Dashboard.aspx", false);
                     Context.ApplicationInstance.CompleteRequest();
