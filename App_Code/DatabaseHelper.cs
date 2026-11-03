@@ -107,6 +107,16 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    // User: update without password (returns affected row count)
+    public int UpdateUser(int id, string Name, string Email, string Role)
+    {
+        return Execute("UPDATE dbo.[User] SET [Name] = @Name, [Email] = @Email, [Role] = @Role WHERE [UserId] = @Id",
+            P("@Name", SqlDbType.NVarChar, Name, 100),
+            P("@Email", SqlDbType.NVarChar, Email, 100),
+            P("@Role", SqlDbType.NVarChar, Role, 30),
+            P("@Id", SqlDbType.Int, id));
+    }
+
     // User: delete (returns affected row count)
     public int DeleteUser(int id)
     {
