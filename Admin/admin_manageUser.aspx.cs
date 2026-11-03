@@ -94,7 +94,7 @@ public partial class admin_manageUser : System.Web.UI.Page
             db.AddUser(
                 AddUserNameText.Text,
                 AddUserEmailText.Text,
-                AddUserPasswordText.Text,
+                PasswordHasher.Hash(AddUserPasswordText.Text),
                 AddUserRuleRBL.SelectedItem.Text
                 );
         }
