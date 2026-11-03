@@ -83,6 +83,43 @@
 
         <h2 style="font-size:36px; font-weight:bold; margin:0;">My Achievement</h2>
 
+        <p style="font-size:16px"; margin-top:12px; >
+            Your achievements throughout your learning journey. Keep it up! Good luck!
+        </p>
+
+        <%--display earned badges--%>
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:30px;">
+            <asp:Repeater ID="rpt_badges" runat="server">
+                <ItemTemplate>
+                    <div style="background-color:white; border-radius:20px; padding:25px; width:220px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.08); box-sizing:border-box;">
+                        <%--badge icon--%>
+                        <div style="width:75px; height:75px; border-radius:50%; background-color:#CAD3DB; display:flex; justify-content:center; align-items:center; margin:0 auto 15px; font-size:35px;">
+                            &#127942;
+                        </div>
+
+                        <%--badge title--%>
+                        <h3 style="font-size:20px; margin:10px 0;">
+                            <%#: Eval("Title") %>
+                        </h3>
+
+                        <%--badge description--%>
+                        <p style="font-size:14px; color:#666; min-height:45px">
+                            <%#: Eval("Description")%>
+                        </p>
+
+                        <%--earned status--%>
+                        <div style="background-color:#E5F3E8; color:#256B3D; padding:8px 12px; border-radius:20px; font-size:13px; margin-top:15px;">
+                            &#10003; Earned
+                        </div>
+
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+
+        <%--no badge message--%>
+        <asp:Label ID="lbl_no_badges" runat="server" Visible="false" Text="No badges earned yet. Start learning to unlock achievements!" FoneColor="#666666" />
+
     </asp:Panel>
 
 </asp:Content>

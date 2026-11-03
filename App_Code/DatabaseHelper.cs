@@ -413,4 +413,33 @@ public sealed class DatabaseHelper : IDisposable
         }
     }
 
+    public DataTable GetUserBadges(int userId)
+    {
+        string sql = @"
+        SELECT
+            B.BadgeId,
+            B.Title,
+            B.Description,
+            MAX(HB.[Date]) AS DateEarned
+        FROM dbo.HaveBadge HB
+        INNER JOIN dbo.Badge B
+            ON HB.BadgeId = B.BadgeId
+        WHERE HB.UserId = @UserId
+        GROUP BY
+            B.BadgeId,
+            B.Title,
+            B.Description
+        ORDER BY B.BadgeId";
+
+        using (SqlCommand cmd = Command(sql, P("@UserId", SqlDbType.Int, userId)))
+        {
+            using(SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+            {
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                return dt;
+            }
+        }
+    }
+
 }

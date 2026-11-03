@@ -48,6 +48,7 @@ public partial class Web_Dashboard : System.Web.UI.Page
                 Session["UserEmail"] = user["Email"].ToString();
             }
             LoadProgress();
+            LoadBadges();
         }
     }
 
@@ -278,6 +279,20 @@ public partial class Web_Dashboard : System.Web.UI.Page
             lbl_progress.Text = completedLessons + "/" + totalLessons + " Lessons";
 
             progress_fill.Style["width"] = percentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
+        }
+    }
+
+    private void LoadBadges()
+    {
+        int userId = Convert.ToInt32(Session["UserId"]);
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            DataTable dt = db.GetUserBadges(userId);
+            rpt_badges.DataSource = dt;
+            rpt_badges.DataBind();
+
+            //display if no badge
+            lbl_no_badges.Visible = dt.Rows.Count == 0;
         }
     }
 
