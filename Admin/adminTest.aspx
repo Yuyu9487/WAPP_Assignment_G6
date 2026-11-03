@@ -1,35 +1,21 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="adminTest.aspx.cs" Inherits="Admin_adminTest" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/siteMaster.master" CodeFile="adminTest.aspx.cs" Inherits="adminTest" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>Admin Manage Users</title>
-    <link href="Admin.css" rel="stylesheet" />
-    <style type="text/css">
-        .auto-style1 {
-            width: 77px;
-        }
-    </style>
-</head>
-<body>
-    <form id="form1" runat="server">
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
         <div>
             <div class="header">
-                <h1> Admin</h1>
-                <h3> Manage Users</h3>
-                <br />
+                <h1>Admin</h1>
+                <h3>Manage Users</h3>
             </div>
             <div>
                 <br />
                 <h2>Users Table</h2>
-                <asp:GridView ID="UserGridView" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1">
+                <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%">
                     <Columns>
+                        <asp:CommandField ShowSelectButton="True" />
                         <asp:BoundField DataField="UserId" HeaderText="UserId" InsertVisible="False" ReadOnly="True" SortExpression="UserId" />
                         <asp:BoundField DataField="Name" HeaderText="Name" SortExpression="Name" />
-                        <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
-                        <asp:BoundField DataField="Password" HeaderText="Password" SortExpression="Password" />
                         <asp:BoundField DataField="Role" HeaderText="Role" SortExpression="Role" />
+                        <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
                     </Columns>
                     <FooterStyle BackColor="#F7DFB5" ForeColor="#8C4510" />
                     <HeaderStyle BackColor="#A55129" Font-Bold="True" ForeColor="White" />
@@ -42,44 +28,53 @@
                     <SortedDescendingHeaderStyle BackColor="#93451F" />
                 </asp:GridView>
                 <br />
+                <asp:Button ID="AddButton" runat="server" Text="Add" OnClick="AddButton_Click" />
+                <asp:Button ID="EditButton" runat="server" Text="Edit" OnClick="EditButton_Click" />
+                <asp:Button ID="Delete" runat="server" Text="Delete" OnClick="Delete_Click" />
+                <br />
+                <br />
 
-                <asp:Panel ID="EditPanel" runat="server" CssClass ="card" BackColor="#333399" BorderColor="#000066" BorderStyle="Solid" BorderWidth="4px" HorizontalAlign="Center">
-                    <h2>Edit User</h2>
+                <asp:Panel ID="EditPanel" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" HorizontalAlign="Center">
+                    <asp:Label ID="userCardTitle" runat="server" Text="User Card"></asp:Label>
                     <table border="0" style="width: 96%">
                         <tr>
-                            <td style="width: 20%">User ID</td>
+                            <td class="right">User ID</td>
                             <td>:</td>
-                            <td style="width: 80%">
-                                <asp:TextBox ID="IdText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            <td style="width: 90%">
+                                <asp:TextBox ID="IdText" runat="server" Width="100%" BorderStyle="Solid" ReadOnly="True"></asp:TextBox>
                             </td>
                         </tr>
                         <tr>
-                            <td style="width: 20%">User Name</td>
+                            <td class="right">User Name</td>
                             <td>:</td>
-                            <td style="width: 80%">
+                            <td style="width: 90%">
                                 <asp:TextBox ID="NameText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
                             </td>
                         </tr>
                         <tr>
-                            <td style="width: 20%">User Role</td>
+                            <td class="right">User Role</td>
                             <td>:</td>
-                            <td style="width: 80%">
-                                <asp:TextBox ID="RoleText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
+                            <td style="width: 90%" class="left">
+                                <asp:RadioButtonList ID="ruleRadioButtonList" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem>Student</asp:ListItem>
+                                    <asp:ListItem>Admin</asp:ListItem>
+                                </asp:RadioButtonList>
                             </td>
                         </tr>
                         <tr>
-                            <td style="width: 20%">User Email</td>
+                            <td class="right">User Email</td>
                             <td>:</td>
-                            <td style="width: 80%">
+                            <td style="width: 90%">
                                 <asp:TextBox ID="EmailText" runat="server" Width="100%" BorderStyle="Solid"></asp:TextBox>
                             </td>
                         </tr>
                         <tr>
-                            <td style="width: 20%"></td>
+                            <td class="right">
+                                <asp:Button ID="ResetButton" runat="server" Text="Reset" OnClick="ResetButton_Click" />
+                            </td>
                             <td></td>
-                            <td style="width: 80%">
-                                <asp:Button ID="EditResetButton" runat="server" Text="Reset" />
-                                <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" />
+                            <td  class="right">
+                                <asp:Button ID="SubmitButton" runat="server" Text="Submit" OnClick="SubmitButton_Click" />
                             </td>
                         </tr>
                     </table>
@@ -87,7 +82,5 @@
                 
             </div>
         </div>
-        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:MyDatabase %>" SelectCommand="SELECT * FROM [User]"></asp:SqlDataSource>
-    </form>
-</body>
-</html>
+        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" SelectCommand="SELECT [Email], [Name], [UserId], [Role] FROM [User]"></asp:SqlDataSource>
+</asp:Content>

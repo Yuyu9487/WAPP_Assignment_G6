@@ -5,12 +5,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>LongDuit</title>
-
-    <style>
-        body{
-            background-color:antiquewhite
-        }
-    </style>
+    <link href="pageCss.css" rel="stylesheet" />
     <asp:ContentPlaceHolder ID="head" runat="server"/>
 </head>
 

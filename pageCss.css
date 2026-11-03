@@ -1,0 +1,19 @@
+﻿body {
+    background-color: antiquewhite
+}
+
+.header {
+    border-bottom: 4px solid Black;
+}
+
+.card {
+    padding: 12px;
+}
+
+.right {
+    text-align: right;
+}
+
+.left {
+    text-align: left;
+}
