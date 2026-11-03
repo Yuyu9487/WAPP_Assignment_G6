@@ -124,6 +124,12 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    public int SelectUserWithEmail(string email)
+    {
+        return Execute("SELECT * FROM dbo.[User] WHERE [Email] = @email",
+            P("@email", SqlDbType.NVarChar, email, 100));
+    }
+
     // Badge: add (returns new identity ID)
     public int AddBadge(string Title, string Description)
     {

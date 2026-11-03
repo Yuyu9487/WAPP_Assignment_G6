@@ -12,9 +12,14 @@ public partial class admin_manageUser : System.Web.UI.Page
 
     }
 
+    protected bool isTableSelected()
+    {
+        if (UserTable.SelectedIndex != -1 && UserTable.SelectedIndex < UserTable.Rows.Count) return true;
+        return false;
+    }
+
     protected void resetAddUserCard()
     {
-        AddUserIdText.Text = "Auto";
         AddUserNameText.Text = "";
         AddUserRuleRBL.SelectedIndex = -1;
         AddUserPasswordText.Text = "";
@@ -24,7 +29,7 @@ public partial class admin_manageUser : System.Web.UI.Page
 
     protected void resetEditUserCard()
     {
-        if (UserTable.SelectedIndex != -1)
+        if (isTableSelected())
         {
             EditUserIdText.Text = UserTable.SelectedRow.Cells[1].Text;
             EditUserNameText.Text = UserTable.SelectedRow.Cells[2].Text;
@@ -37,29 +42,32 @@ public partial class admin_manageUser : System.Web.UI.Page
         }
     }
 
-    protected void AddButton_Click(object sender, EventArgs e)
+    protected void AddCardButton_Click(object sender, EventArgs e)
     {
+        // show add user card and hide edit user card
         AddUserCard.Visible = true;
         EditUserCard.Visible = false;
         resetAddUserCard();
     }
 
-    protected void EditButton_Click(object sender, EventArgs e)
+    protected void EditCardButton_Click(object sender, EventArgs e)
     {
+        // show edit user card and hide add user card
         AddUserCard.Visible = false;
         EditUserCard.Visible = true;
         resetEditUserCard();
     }
 
-    protected void Delete_Click(object sender, EventArgs e)
+    protected void DeleteUser_Click(object sender, EventArgs e)
     {
-        if(UserTable.SelectedIndex != -1)
+        if(isTableSelected())
         {
             int userID = Convert.ToInt32(UserTable.SelectedRow.Cells[1].Text);
             using (DatabaseHelper db = new DatabaseHelper())
             {
                 db.DeleteUser(userID);
             }
+            UserTable.DataBind();
         }
     }
 
@@ -74,27 +82,47 @@ public partial class admin_manageUser : System.Web.UI.Page
 
     protected void AddSubmitButton_Click(object sender, EventArgs e)
     {
+        // validate the form before add a new user in database
+        Page.Validate("AddUser");
+        if (!Page.IsValid) return;
+
         using (DatabaseHelper db = new DatabaseHelper())
         {
             db.AddUser(
                 AddUserNameText.Text,
-                AddUserEmailText.Text,
+                AddUserRuleRBL.SelectedItem.Text,
                 AddUserPasswordText.Text,
                 AddUserEmailText.Text
                 );
         }
+        UserTable.DataBind();
     }
 
     protected void EditSubmitButton_Click(object sender, EventArgs e)
     {
+        // validate the form before edit user in database
+        Page.Validate("EditUser");
+        if (!Page.IsValid) return;
+
         int userID = Convert.ToInt32(EditUserIdText.Text);
         using (DatabaseHelper db = new DatabaseHelper())
         {
             db.UpdateUser(
                 userID,
                 EditUserNameText.Text,
-                EditUserEmailText.Text,
+                EditUserRuleRBL.SelectedItem.Text,
                 EditUserEmailText.Text);
+        }
+        UserTable.DataBind();
+    }
+
+    protected void valid_collide_AddUserEmail_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            int count = db.SelectUserWithEmail(AddUserEmailText.Text);
+            if (count == 0) args.IsValid = true;
+            else args.IsValid = false;
         }
     }
 }
