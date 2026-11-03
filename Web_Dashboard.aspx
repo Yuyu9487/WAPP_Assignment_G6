@@ -56,6 +56,7 @@
         <asp:TextBox ID="txt_edit_email" runat="server" TextMode="Email" placeholder="New Email" />
         <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Current Password" />
         <asp:Button ID="btn_save_email" runat="server" Text="Save Email" OnClick="btn_save_email_Click" />
+        <asp:Button ID="btn_cancel_email" runat="server" Text="Cancel" CausesValidation="false" OnClick="btn_cancel_email_Click" />
     </asp:Panel>
 
     <asp:Label ID="lbl_email_message" runat="server" ForeColor="Red" />
@@ -72,6 +73,7 @@
         <asp:TextBox ID="txt_new_password" runat="server" TextMode="Password" placeholder="New Password" />
         <asp:TextBox ID="txt_confirm_password" runat="server" TextMode="Password" placeholder="Confirm New Password" />
         <asp:Button ID="btn_save_password" runat="server" Text="Save Password" OnClick="btn_save_password_Click" />
+        <asp:Button ID="btn_cancel_password" runat="server" Text="Cancel" CaauseValidation="false" OnClick="btn_cancel_password_Click" />
     </asp:Panel>
 
     <asp:Label ID="lbl_password_message" runat="server" ForeColor="Red"  />
