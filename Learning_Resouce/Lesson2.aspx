@@ -27,6 +27,11 @@
     string feedbackCorrectLetter = quiz.FeedbackCorrectLetter;
     string feedbackCorrectOption = quiz.FeedbackCorrectOption;
     int currentQuestionCount = quiz.CurrentQuestionCount;
+    int completedQuestionCount = 0;
+    if (questionLoadError == null && quiz.Questions[activeCourse] != null)
+        for (int i = 0; i < quiz.Questions[activeCourse].Rows.Count; i++)
+            if (quiz.CompletedAnswers.ContainsKey(Convert.ToInt32(quiz.Questions[activeCourse].Rows[i]["QuestionsID"])))
+                completedQuestionCount++;
     string[] optionColumns = quiz.OptionColumns;
     System.Data.DataRow currentQuestion = quiz.CurrentQuestion;
 %>
@@ -242,7 +247,7 @@
             <% if (!String.IsNullOrEmpty(questionLoadError)) { %>
                 <div class="feedback retry" role="alert"><strong>Quiz unavailable.</strong> <%= Server.HtmlEncode(questionLoadError) %></div>
             <% } else if (!courseComplete) { %>
-                <div class="question-progress" aria-label="Course progress"><span style="width:<%= (questionIndex * 100 / currentQuestionCount) %>%"></span></div>
+                <div class="question-progress" aria-label="Course progress"><span style="width:<%= (completedQuestionCount * 100 / currentQuestionCount) %>%"></span></div>
                 <div class="progress-copy">Question <%= questionIndex + 1 %> of <%= currentQuestionCount %></div>
                 <div class="question-number">Question <%= questionIndex + 1 %></div>
                 <h3><%= Server.HtmlEncode(Convert.ToString(currentQuestion["QuestionText"])) %></h3>
@@ -317,7 +322,7 @@
             <% } %>
         </nav>
     </main>
-    <% if (hasSubmitted || isContinuing) { %><script>window.addEventListener('load', function () { var target = document.getElementById('<%= isContinuing ? "course-content" : "quick-review" %>'); if (target) { target.scrollIntoView(); } });</script><% } %>
+    <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %><script>window.addEventListener('load', function () { var target = document.getElementById('<%= isContinuing ? "course-content" : "quick-review" %>'); if (target) { target.scrollIntoView(); } });</script><% } %>
 
 </div>
 
