@@ -47,6 +47,7 @@ public partial class Web_Dashboard : System.Web.UI.Page
                 Session["UserName"] = user["Name"].ToString();
                 Session["UserEmail"] = user["Email"].ToString();
             }
+            LoadProgress();
         }
     }
 
@@ -254,6 +255,29 @@ public partial class Web_Dashboard : System.Web.UI.Page
         {
             System.Diagnostics.Trace.TraceError(ex.ToString());
             lbl_password_message.Text = "Unable to update password.";
+        }
+    }
+
+    private void LoadProgress()
+    {
+        int userId = Convert.ToInt32(Session["UserId"]);
+
+        using(DatabaseHelper db = new DatabaseHelper())
+        {
+            DataTable dt = db.GetLessonProgress(userId);
+
+            int totalLessons = Convert.ToInt32(dt.Rows[0]["TotalLessons"]);
+            int completedLessons = Convert.ToInt32(dt.Rows[0]["CompletedLessons"]);
+            double percentage = 0;
+
+            if(totalLessons > 0)
+            {
+                percentage = (double)completedLessons / totalLessons * 100;
+            }
+
+            lbl_progress.Text = completedLessons + "/" + totalLessons + " Lessons";
+
+            progress_fill.Style["width"] = percentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
         }
     }
 
