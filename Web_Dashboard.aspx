@@ -48,17 +48,35 @@
 
         <div style="display:flex; align-items:center; gap:100px;">
             <asp:Label ID="lbl_email_profile" runat="server" Text="***" />
-            <asp:Button ID="Button1" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" />
+            <asp:Button ID="btn_edit_email" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" OnClick="btn_edit_email_Click" />
         </div>
 
-        <%--password--%>
-        <h3>Password</h3>
-
-        <div style="display:flex; align-items:center; gap:100px;">
-            <asp:Label ID="lbl_name_profile" runat="server" Text="***" />
-            <asp:Button ID="lbl_password_profile" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" />
-        </div>
+    <%--edit email--%>
+    <asp:Panel ID="panel_edit_email" runat="server" Visible="false" Style="margin-top:15px;">
+        <asp:TextBox ID="txt_edit_email" runat="server" TextMode="Email" placeholder="New Email" />
+        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Current Password" />
+        <asp:Button ID="btn_save_email" runat="server" Text="Save Email" OnClick="btn_save_email_Click" />
     </asp:Panel>
+
+    <asp:Label ID="lbl_email_message" runat="server" ForeColor="Red" />
+
+    <%--edit password--%>
+    <h3>Password</h3>
+    <div style="display:flex; align-items:center; gap:100px">
+        <asp:Label ID="lbl_password_display" runat="server" Text="************" />
+        <asp:Button ID="btn_edit_password" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" OnClick="btn_edit_password_Click" />
+    </div>
+
+    <asp:Panel ID="panel_edit_password" runat="server" Visible="false" Style="margin-top:15px;" >
+        <asp:TextBox ID="txt_current_password" runat="server" TextMode="Password" placeholder="Current Password" />
+        <asp:TextBox ID="txt_new_password" runat="server" TextMode="Password" placeholder="New Password" />
+        <asp:TextBox ID="txt_confirm_password" runat="server" TextMode="Password" placeholder="Confirm New Password" />
+        <asp:Button ID="btn_save_password" runat="server" Text="Save Password" OnClick="btn_save_password_Click" />
+    </asp:Panel>
+
+    <asp:Label ID="lbl_password_message" runat="server" ForeColor="Red"  />
+    </asp:Panel>
+
 
     <%--My achievement section--%>
     <asp:Panel ID="panel_achievement" runat="server" Style="padding:60px 75px; background-color:#F8F2EC;" >
