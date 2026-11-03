@@ -355,4 +355,53 @@ public sealed class DatabaseHelper : IDisposable
         }
     }
 
+    public DataTable GetLessonProgress(int userId)
+    {
+        string sql = @"
+        SELECT
+            (SELECT COUNT(*)
+             FROM dbo.Lesson) AS TotalLessons,
+
+            (SELECT COUNT(*)
+             FROM dbo.Lesson L
+             WHERE EXISTS (
+                 SELECT 1
+                 FROM dbo.Course C
+                 WHERE C.LessonId = L.LessonId
+             )
+             AND NOT EXISTS (
+                 SELECT 1
+                 FROM dbo.Course C
+                 WHERE C.LessonId = L.LessonId
+                 AND (
+                     NOT EXISTS (
+                         SELECT 1
+                         FROM dbo.Question Q
+                         WHERE Q.CourseId = C.CourseId
+                     )
+                     OR EXISTS (
+                         SELECT 1
+                         FROM dbo.Question Q
+                         WHERE Q.CourseId = C.CourseId
+                         AND NOT EXISTS (
+                             SELECT 1
+                             FROM dbo.UserAnswer UA
+                             WHERE UA.QuestionId = Q.QuestionsID
+                             AND UA.UserId = @UserId
+                         )
+                     )
+                 )
+             )) AS CompletedLessons";
+
+        using (SqlCommand cmd = Command(sql, P("@UserId", SqlDbType.Int, userId)))
+        {
+            using(SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+            {
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                return dt;
+            }
+        }
+    }
+
 }

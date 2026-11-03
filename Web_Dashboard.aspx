@@ -13,14 +13,14 @@
         <div style="display:flex; justify-content:space-between; margin-top:30px"> 
             <span>Learning Progress</span>
 
-            <asp:Label ID="lbl_progress" runat="server" Text="4/7 Lessons" />
+            <asp:Label ID="lbl_progress" runat="server" Text="0/4 Lessons" />
 
         </div>
 
         <%--progress bar--%>
         <div style="background-color:#E7EAED; height:20px; border-radius:20px; overflow:hidden; margin-top:10px">
 
-            <div style="background-color:black; width:57.14%; height:100%; border-radius:20px;"></div>
+            <div id="progress_fill" runat="server" style="background-color:black; width:0%; height:100%; border-radius:20px;"></div>
 
         </div>
     </asp:Panel>
