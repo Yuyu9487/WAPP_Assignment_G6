@@ -68,6 +68,9 @@ public partial class admin_manageUser : System.Web.UI.Page
                 db.DeleteUser(userID);
             }
             UserTable.DataBind();
+
+            AddUserCard.Visible = false;
+            EditUserCard.Visible = false;
         }
     }
 
@@ -90,9 +93,9 @@ public partial class admin_manageUser : System.Web.UI.Page
         {
             db.AddUser(
                 AddUserNameText.Text,
-                AddUserRuleRBL.SelectedItem.Text,
+                AddUserEmailText.Text,
                 AddUserPasswordText.Text,
-                AddUserEmailText.Text
+                AddUserRuleRBL.SelectedItem.Text
                 );
         }
         UserTable.DataBind();
@@ -110,8 +113,8 @@ public partial class admin_manageUser : System.Web.UI.Page
             db.UpdateUser(
                 userID,
                 EditUserNameText.Text,
-                EditUserRuleRBL.SelectedItem.Text,
-                EditUserEmailText.Text);
+                EditUserEmailText.Text,
+                EditUserRuleRBL.SelectedItem.Text);
         }
         UserTable.DataBind();
     }
@@ -121,8 +124,47 @@ public partial class admin_manageUser : System.Web.UI.Page
         using (DatabaseHelper db = new DatabaseHelper())
         {
             int count = db.SelectUserWithEmail(AddUserEmailText.Text);
-            if (count == 0) args.IsValid = true;
-            else args.IsValid = false;
+            if (count > 0) args.IsValid = false;
+            else args.IsValid = true;
         }
+    }
+
+    protected void valid_collide_EditUserEmail_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+        int userID = Convert.ToInt32(EditUserIdText.Text);
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            int count = db.SelectUserWithEmail(userID, EditUserEmailText.Text);
+            if (count > 0) args.IsValid = false;
+            else args.IsValid = true;
+        }
+    }
+
+    protected void NameFilter_TextChanged(object sender, EventArgs e)
+    {
+        UserTable.DataBind();
+    }
+
+    protected void EmailFilter_TextChanged(object sender, EventArgs e)
+    {
+        UserTable.DataBind();
+    }
+
+    protected void RoleFilter_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UserTable.DataBind();
+    }
+
+    protected void SearchButton_Click(object sender, EventArgs e)
+    {
+        UserTable.DataBind();
+    }
+
+    protected void ResetFilterButton_Click(object sender, EventArgs e)
+    {
+        NameFilter.Text = "";
+        EmailFilter.Text = "";
+        RoleFilter.ClearSelection();
+        UserTable.DataBind();
     }
 }

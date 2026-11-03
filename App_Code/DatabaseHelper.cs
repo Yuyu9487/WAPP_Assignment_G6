@@ -124,10 +124,19 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    // User: select count by email (return count)
     public int SelectUserWithEmail(string email)
     {
-        return Execute("SELECT * FROM dbo.[User] WHERE [Email] = @email",
+        return Insert("SELECT COUNT(*) FROM dbo.[User] WHERE [Email] = @email",
             P("@email", SqlDbType.NVarChar, email, 100));
+    }
+
+    // User: select count by email and avoid specific id (return count)
+    public int SelectUserWithEmail(int avoid_id, string email)
+    {
+        return Insert("SELECT COUNT(*) FROM dbo.[User] WHERE [Email] = @email AND [UserId] <> @avoid_id",
+            P("@email", SqlDbType.NVarChar, email, 100),
+            P("@avoid_id", SqlDbType.Int, avoid_id));
     }
 
     // Badge: add (returns new identity ID)

@@ -9,13 +9,28 @@
         <div>
             <br />
             <h2>Users Table</h2>
-            <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%">
+            <p>User Name:
+                <asp:TextBox ID="NameFilter" runat="server" OnTextChanged="NameFilter_TextChanged" Width="20%"></asp:TextBox>
+&nbsp;User Email:
+                <asp:TextBox ID="EmailFilter" runat="server" OnTextChanged="EmailFilter_TextChanged" Width="40%"></asp:TextBox>
+            </p>
+            <p>User Role:
+                <asp:RadioButtonList ID="RoleFilter" runat="server" OnSelectedIndexChanged="RoleFilter_SelectedIndexChanged">
+                    <asp:ListItem>Student</asp:ListItem>
+                    <asp:ListItem>Admin</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p>
+                <asp:Button ID="SearchButton" runat="server" OnClick="SearchButton_Click" Text="Search" />
+                <asp:Button ID="ResetFilterButton" runat="server" OnClick="ResetFilterButton_Click" Text="Reset" />
+            </p>
+            <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%" AllowPaging="True" AllowSorting="True">
                 <Columns>
                     <asp:CommandField ShowSelectButton="True" />
                     <asp:BoundField DataField="UserId" HeaderText="UserId" InsertVisible="False" ReadOnly="True" SortExpression="UserId" />
                     <asp:BoundField DataField="Name" HeaderText="Name" SortExpression="Name" />
-                    <asp:BoundField DataField="Role" HeaderText="Role" SortExpression="Role" />
                     <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
+                    <asp:BoundField DataField="Role" HeaderText="Role" SortExpression="Role" />
                 </Columns>
                 <FooterStyle BackColor="#F7DFB5" ForeColor="#8C4510" />
                 <HeaderStyle BackColor="#A55129" Font-Bold="True" ForeColor="White" />
@@ -35,7 +50,7 @@
             <br />
             
             <asp:Panel ID="AddUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
-                <asp:Label ID="AddUserCardTitle" runat="server" Text="Add User" CssClass="center"></asp:Label>
+                <asp:Label ID="AddUserCardTitle" runat="server" Text="Add User" CssClass="center" Font-Bold="True"></asp:Label>
                 <table border="0" style="width: 96%">
                     <tr>
                         <td class="right">User Name</td>
@@ -78,13 +93,13 @@
                         <td class="auto-style3">
                             <asp:TextBox ID="AddUserEmailText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="valid_format_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="AddUser"></asp:RegularExpressionValidator>
                             <asp:CustomValidator ID="valid_collide_AddUserEmail" runat="server" ErrorMessage="*Email has been use" ForeColor="Red" OnServerValidate="valid_collide_AddUserEmail_ServerValidate" ValidationGroup="AddUser"></asp:CustomValidator>
-                            <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="AddUser"></asp:RegularExpressionValidator>
                         </td>
                     </tr>
                     <tr>
                         <td class="right">
-                            <asp:Button ID="AddResetButton" runat="server" Text="Reset" OnClick="AddResetButton_Click" ValidationGroup="AddUser" />
+                            <asp:Button ID="AddResetButton" runat="server" Text="Reset" OnClick="AddResetButton_Click" />
                         </td>
                         <td></td>
                         <td class="left">
@@ -95,7 +110,7 @@
             </asp:Panel>
 
             <asp:Panel ID="EditUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
-                <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit User" CssClass="center"></asp:Label>
+                <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit User" CssClass="center" Font-Bold="True"></asp:Label>
                 <table border="0" style="width: 96%">
                     <tr>
                         <td class="right">User ID</td>
@@ -124,16 +139,18 @@
                         </td>
                     </tr>
                     <tr>
-                        <td class="right">User Email</td>
-                        <td>:</td>
-                        <td style="width: 90%">
+                        <td class="auto-style1">User Email</td>
+                        <td class="auto-style2">:</td>
+                        <td class="auto-style4">
                             <asp:TextBox ID="EditUserEmailText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="EditUser"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="valid_format_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="EditUser"></asp:RegularExpressionValidator>
+                            <asp:CustomValidator ID="valid_collide_EditUserEmail" runat="server" ErrorMessage="*Email has been use" ForeColor="Red" OnServerValidate="valid_collide_EditUserEmail_ServerValidate" ValidationGroup="EditUser"></asp:CustomValidator>
                         </td>
                     </tr>
                     <tr>
                         <td class="right">
-                            <asp:Button ID="EditResetButton" runat="server" Text="Reset" OnClick="EditResetButton_Click" ValidationGroup="EditUser" />
+                            <asp:Button ID="EditResetButton" runat="server" Text="Reset" OnClick="EditResetButton_Click" />
                         </td>
                         <td></td>
                         <td class="left">
@@ -144,20 +161,30 @@
             </asp:Panel>
         </div>
     </div>
-    <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" SelectCommand="SELECT [Email], [Name], [UserId], [Role] FROM [User]"></asp:SqlDataSource>
+    <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" SelectCommand="SELECT [UserId], [Name], [Email], [Role] FROM [User] WHERE (([Email] LIKE '%' + @Email + '%') AND ([Name] LIKE '%' + @Name + '%') AND ([Role] LIKE '%' + @Role + '%'))">
+        <SelectParameters>
+            <asp:ControlParameter ControlID="EmailFilter" ConvertEmptyStringToNull="False" DefaultValue="" Name="Email" PropertyName="Text" Type="String" />
+            <asp:ControlParameter ControlID="NameFilter" ConvertEmptyStringToNull="False" Name="Name" PropertyName="Text" Type="String" />
+            <asp:ControlParameter ControlID="RoleFilter" ConvertEmptyStringToNull="False" Name="Role" PropertyName="SelectedValue" Type="String" />
+        </SelectParameters>
+    </asp:SqlDataSource>
 </asp:Content>
 <asp:Content ID="Content2" runat="server" contentplaceholderid="head">
     <style type="text/css">
         .auto-style1 {
             text-align: right;
-            height: 30px;
+            height: 49px;
         }
         .auto-style2 {
-            height: 30px;
+            height: 49px;
         }
         .auto-style3 {
+            text-align: left;
+            height: 49px;
+        }
+        .auto-style4 {
             width: 90%;
-            height: 30px;
+            height: 49px;
         }
     </style>
 </asp:Content>
