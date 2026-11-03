@@ -14,6 +14,10 @@ public partial class siteMaster : System.Web.UI.MasterPage
             //user is signed in
             profile_icon.NavigateUrl = "~/Web_Dashboard.aspx";
             btn_logOut.Visible = true;
+            if (Session["UserRole"].ToString() == "Admin")
+            {
+                hyperlink_manageUser.Visible = true;
+            }
         }
         else
         {

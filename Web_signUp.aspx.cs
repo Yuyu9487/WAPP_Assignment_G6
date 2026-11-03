@@ -53,6 +53,8 @@ public partial class signUp : System.Web.UI.Page
                     //sign in successful
                     Session["UserId"] = Convert.ToInt32(user["UserId"]);
 
+                    Session["UserRole"] = user["Role"].ToString();
+
                     Session["UserName"] = user["Name"].ToString();
 
                     Session["UserEmail"] = user["Email"].ToString();
