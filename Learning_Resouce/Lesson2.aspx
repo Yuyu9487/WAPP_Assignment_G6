@@ -38,63 +38,296 @@
 
 <style>
         * { box-sizing: border-box; }
-        .lesson-page { margin: 0; padding: 28px; background: #f4f7fb; color: #243247; font-family: Arial, sans-serif; }
-        .lesson-page main { max-width: 1100px; margin: 0 auto; padding: 42px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px #17365d12; }
-        .eyebrow, .panel-label { color: #65809b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-        .hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; padding-bottom: 30px; border-bottom: 1px solid #e2eaf2; }
-        .lesson-page h1 { margin: 10px 0 14px; color: #1e5b91; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
-        .intro { max-width: 680px; margin: 0; color: #53677e; font-size: 1.08rem; line-height: 1.65; }
-        .course-panel { min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid #cfe2f5; border-radius: 12px; background: linear-gradient(145deg, #edf6ff, #f7fbff); }
-        .course-panel strong { margin: 10px 0 6px; color: #174f80; font-size: 1.25rem; }
-        .course-panel span:last-child { color: #53677e; line-height: 1.5; }
+        .lesson-page {
+            margin: 0;
+            padding: 28px;
+            background: #f4f7fb;
+            color: #243247;
+            font-family: Arial, sans-serif;
+        }
+        .lesson-page main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 42px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px #17365d12;
+        }
+        .eyebrow, .panel-label {
+            color: #65809b;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 32px;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e2eaf2;
+        }
+        .lesson-page h1 {
+            margin: 10px 0 14px;
+            color: #1e5b91;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            line-height: 1.15;
+        }
+        .intro {
+            max-width: 680px;
+            margin: 0;
+            color: #53677e;
+            font-size: 1.08rem;
+            line-height: 1.65;
+        }
+        .course-panel {
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+            border: 1px solid #cfe2f5;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #edf6ff, #f7fbff);
+        }
+        .course-panel strong {
+            margin: 10px 0 6px;
+            color: #174f80;
+            font-size: 1.25rem;
+        }
+        .course-panel span:last-child {
+            color: #53677e;
+            line-height: 1.5;
+        }
         .lesson-content { padding: 28px 0; }
-        .lesson-page h2 { margin: 0 0 14px; color: #243b56; font-size: 1.55rem; }
-        .lesson-content p { max-width: 900px; color: #53677e; font-size: 1rem; line-height: 1.7; }
-        .lesson-page ul { margin: 14px 0 0; padding-left: 24px; color: #3f536a; line-height: 1.8; }
-        .lesson-note { padding: 28px; border: 1px solid #dce7f1; border-radius: 12px; background: #fff; }
+        .lesson-page h2 {
+            margin: 0 0 14px;
+            color: #243b56;
+            font-size: 1.55rem;
+        }
+        .lesson-content p {
+            max-width: 900px;
+            color: #53677e;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        .lesson-page ul {
+            margin: 14px 0 0;
+            padding-left: 24px;
+            color: #3f536a;
+            line-height: 1.8;
+        }
+        .lesson-note {
+            padding: 28px;
+            border: 1px solid #dce7f1;
+            border-radius: 12px;
+            background: #fff;
+        }
         .lesson-note > .lesson-page h2 { margin-bottom: 22px; }
         .note-section { margin-top: 24px; }
-        .note-section h3 { margin: 0 0 10px; color: #1e5b91; font-size: 1.2rem; }
-        .note-section p { margin: 8px 0; color: #3f536a; line-height: 1.65; }
-        .note-callout { padding: 12px 16px; border-left: 4px solid #4c8fe8; border-radius: 4px; background: #f3f8fe; color: #3f536a; }
-        .formula { margin: 16px 0; padding: 18px; border-radius: 9px; background: #f3f8fe; color: #174f80; font-size: 1.25rem; font-weight: 700; text-align: center; }
-        .table-wrap { margin: 14px 0; overflow-x: auto; }
-        .lesson-note table { width: 100%; border-collapse: collapse; color: #3f536a; font-size: .95rem; }
-        .lesson-note th, .lesson-note td { padding: 12px 14px; border: 1px solid #d8e2ec; text-align: left; }
-        .lesson-note th { background: #edf4fa; color: #243b56; }
+        .note-section h3 {
+            margin: 0 0 10px;
+            color: #1e5b91;
+            font-size: 1.2rem;
+        }
+        .note-section p {
+            margin: 8px 0;
+            color: #3f536a;
+            line-height: 1.65;
+        }
+        .note-callout {
+            padding: 12px 16px;
+            border-left: 4px solid #4c8fe8;
+            border-radius: 4px;
+            background: #f3f8fe;
+            color: #3f536a;
+        }
+        .formula {
+            margin: 16px 0;
+            padding: 18px;
+            border-radius: 9px;
+            background: #f3f8fe;
+            color: #174f80;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        .table-wrap {
+            margin: 14px 0;
+            overflow-x: auto;
+        }
+        .lesson-note table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3f536a;
+            font-size: .95rem;
+        }
+        .lesson-note th, .lesson-note td {
+            padding: 12px 14px;
+            border: 1px solid #d8e2ec;
+            text-align: left;
+        }
+        .lesson-note th {
+            background: #edf4fa;
+            color: #243b56;
+        }
         .lesson-note tbody tr:nth-child(even) { background: #f8fbfe; }
-        .question-panel { padding: 26px 28px; border: 1px solid #cfe2f5; border-radius: 12px; background: #f3f8fe; scroll-margin-top: 20px; }
+        .question-panel {
+            padding: 26px 28px;
+            border: 1px solid #cfe2f5;
+            border-radius: 12px;
+            background: #f3f8fe;
+            scroll-margin-top: 20px;
+        }
         .question-panel .lesson-page h2 { margin: 8px 0 10px; }
-        .question-panel > p { margin: 0 0 16px; color: #53677e; line-height: 1.6; }
-        .question-progress { height: 8px; margin: 20px 0 8px; overflow: hidden; border-radius: 99px; background: #e2ebf4; }
-        .question-progress span { display: block; height: 100%; border-radius: inherit; background: #3b82d0; }
-        .progress-copy, .question-number { color: #65809b; font-size: .85rem; font-weight: 700; }
-        .question-number { text-transform: uppercase; letter-spacing: .08em; }
-        .question-options label { display: flex; align-items: flex-start; gap: 12px; margin: 10px 0; padding: 14px 16px; border: 1px solid #d8e5f1; border-radius: 9px; background: #fff; cursor: pointer; line-height: 1.5; }
+        .question-panel > p {
+            margin: 0 0 16px;
+            color: #53677e;
+            line-height: 1.6;
+        }
+        .question-progress {
+            height: 8px;
+            margin: 20px 0 8px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #e2ebf4;
+        }
+        .question-progress span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: #3b82d0;
+        }
+        .progress-copy, .question-number {
+            color: #65809b;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+        .question-number {
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+        .question-options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 10px 0;
+            padding: 14px 16px;
+            border: 1px solid #d8e5f1;
+            border-radius: 9px;
+            background: #fff;
+            cursor: pointer;
+            line-height: 1.5;
+        }
         .question-options label:hover { border-color: #8ebde8; }
-        .question-options input { margin: 3px 0 0; accent-color: #1e5b91; }
-        .choice-letter { color: #65809b; font-weight: 700; }
-        .quiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
-        .question-navigation { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
-        .question-navigation button:disabled { opacity: .5; cursor: not-allowed; }
-        .answer-button, .continue-button { display: inline-block; margin-top: 8px; padding: 12px 18px; border: 1px solid #1e5b91; border-radius: 8px; background: #1e5b91; color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+        .question-options input {
+            margin: 3px 0 0;
+            accent-color: #1e5b91;
+        }
+        .choice-letter {
+            color: #65809b;
+            font-weight: 700;
+        }
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .question-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .question-navigation button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .answer-button, .continue-button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 12px 18px;
+            border: 1px solid #1e5b91;
+            border-radius: 8px;
+            background: #1e5b91;
+            color: #fff;
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
         .answer-button:hover, .continue-button:hover { background: #174f80; }
-        .show-answer-button { border-color: #1e5b91; background: #fff; color: #174f80; }
+        .show-answer-button {
+            border-color: #1e5b91;
+            background: #fff;
+            color: #174f80;
+        }
         .show-answer-button:hover { background: #e8f3ff; }
-        .feedback { margin-top: 18px; padding: 16px 18px; border-radius: 9px; line-height: 1.55; }
-        .feedback.correct { border: 1px solid #a9dfc0; background: #effaf3; color: #215f3b; }
-        .feedback.retry { border: 1px solid #f0d29b; background: #fff8e9; color: #76520b; }
-        .feedback.revealed { border: 1px solid #b7d8f4; background: #f0f7ff; color: #174f80; }
-        .feedback strong { display: block; margin-bottom: 4px; }
-        .completion { padding: 24px; border: 1px solid #a9dfc0; border-radius: 10px; background: #effaf3; color: #215f3b; }
-        .completion h3 { margin: 0 0 8px; color: #215f3b; }
-        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; }
-        .back-link { color: #1769aa; font-weight: 700; text-decoration: none; }
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 9px;
+            line-height: 1.55;
+        }
+        .feedback.correct {
+            border: 1px solid #a9dfc0;
+            background: #effaf3;
+            color: #215f3b;
+        }
+        .feedback.retry {
+            border: 1px solid #f0d29b;
+            background: #fff8e9;
+            color: #76520b;
+        }
+        .feedback.revealed {
+            border: 1px solid #b7d8f4;
+            background: #f0f7ff;
+            color: #174f80;
+        }
+        .feedback strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        .completion {
+            padding: 24px;
+            border: 1px solid #a9dfc0;
+            border-radius: 10px;
+            background: #effaf3;
+            color: #215f3b;
+        }
+        .completion h3 {
+            margin: 0 0 8px;
+            color: #215f3b;
+        }
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 26px;
+        }
+        .back-link {
+            color: #1769aa;
+            font-weight: 700;
+            text-decoration: none;
+        }
         .back-link:hover { text-decoration: underline; }
         .page-nav form { margin: 0; }
-        @media (max-width: 720px) { .lesson-page { padding: 14px; } .lesson-page main { padding: 26px 22px; } .hero { grid-template-columns: 1fr; gap: 22px; } .course-panel { min-height: 130px; } }
-        @media (max-width: 480px) { .page-nav { align-items: stretch; flex-direction: column; } .page-nav .continue-button { width: 100%; } .quiz-actions { align-items: stretch; flex-direction: column; } .quiz-actions button { width: 100%; } }
-    </style>
+        @media (max-width: 720px) {
+            .lesson-page { padding: 14px; }
+            .lesson-page main { padding: 26px 22px; }
+            .hero { grid-template-columns: 1fr; gap: 22px; }
+            .course-panel { min-height: 130px; }
+        }
+        @media (max-width: 480px) {
+            .page-nav { align-items: stretch; flex-direction: column; }
+            .page-nav .continue-button { width: 100%; }
+            .quiz-actions { align-items: stretch; flex-direction: column; }
+            .quiz-actions button { width: 100%; }
+        }    </style>
 
 <div class="lesson-page">
 
@@ -140,14 +373,20 @@
                 <h3>2. What is compound interest?</h3>
                 <p>Compound interest is calculated on the original principal and on interest accumulated in earlier periods. When interest stays in the account, that interest can earn more interest. This is often called <strong>interest on interest</strong>.</p>
                 <div class="table-wrap"><table><thead><tr><th scope="col">End of year</th><th scope="col">Starting balance</th><th scope="col">Interest earned</th><th scope="col">Ending balance</th></tr></thead><tbody>
-                    <tr><td>1</td><td>RM1,000.00</td><td>RM50.00</td><td>RM1,050.00</td></tr><tr><td>2</td><td>RM1,050.00</td><td>RM52.50</td><td>RM1,102.50</td></tr><tr><td>3</td><td>RM1,102.50</td><td>RM55.13</td><td>RM1,157.63</td></tr>
+                    <tr><td>1</td><td>RM1,000.00</td><td>RM50.00</td><td>RM1,050.00</td></tr>
+                    <tr><td>2</td><td>RM1,050.00</td><td>RM52.50</td><td>RM1,102.50</td></tr>
+                    <tr><td>3</td><td>RM1,102.50</td><td>RM55.13</td><td>RM1,157.63</td></tr>
                 </tbody></table></div>
                 <p>At 5% annually, year 2 interest is calculated on RM1,050, not only the original RM1,000. The interest amount therefore grows each year.</p>
             </section>
             <section class="note-section">
                 <h3>3. Important terms</h3>
                 <div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody>
-                    <tr><td>Principal (P)</td><td>The original savings or loan amount</td></tr><tr><td>Interest rate (r)</td><td>The percentage earned or charged per compounding period</td></tr><tr><td>Compounding</td><td>Adding interest to the balance so future interest uses a larger amount</td></tr><tr><td>Time (t)</td><td>The length of the investment or loan, usually in years</td></tr><tr><td>Future value (A)</td><td>The total amount after interest has been added</td></tr>
+                    <tr><td>Principal (P)</td><td>The original savings or loan amount</td></tr>
+                    <tr><td>Interest rate (r)</td><td>The percentage earned or charged per compounding period</td></tr>
+                    <tr><td>Compounding</td><td>Adding interest to the balance so future interest uses a larger amount</td></tr>
+                    <tr><td>Time (t)</td><td>The length of the investment or loan, usually in years</td></tr>
+                    <tr><td>Future value (A)</td><td>The total amount after interest has been added</td></tr>
                 </tbody></table></div>
             </section>
             <section class="note-section">
@@ -174,7 +413,11 @@
                 <h3>2. Convert percentages to decimals</h3>
                 <p>Divide each percentage by 100 before using it in a formula.</p>
                 <div class="table-wrap"><table><thead><tr><th scope="col">Annual rate</th><th scope="col">Decimal for formula</th></tr></thead><tbody>
-                    <tr><td>3%</td><td>0.03</td></tr><tr><td>4%</td><td>0.04</td></tr><tr><td>5%</td><td>0.05</td></tr><tr><td>6%</td><td>0.06</td></tr><tr><td>10%</td><td>0.10</td></tr>
+                    <tr><td>3%</td><td>0.03</td></tr>
+                    <tr><td>4%</td><td>0.04</td></tr>
+                    <tr><td>5%</td><td>0.05</td></tr>
+                    <tr><td>6%</td><td>0.06</td></tr>
+                    <tr><td>10%</td><td>0.10</td></tr>
                 </tbody></table></div>
             </section>
             <section class="note-section">
@@ -188,7 +431,9 @@
                 <p>If the nominal annual rate is <em>r</em>, interest is compounded <em>m</em> times per year, and the investment lasts <em>t</em> years, use this formula:</p>
                 <div class="formula">A = P &times; (1 + r/m)<sup>m &times; t</sup></div>
                 <div class="table-wrap"><table><thead><tr><th scope="col">Frequency</th><th scope="col">Periods per year (m)</th><th scope="col">Period rate at 12% annual</th><th scope="col">Periods over 2 years</th></tr></thead><tbody>
-                    <tr><td>Annually</td><td>1</td><td>12%</td><td>2</td></tr><tr><td>Quarterly</td><td>4</td><td>3%</td><td>8</td></tr><tr><td>Monthly</td><td>12</td><td>1%</td><td>24</td></tr>
+                    <tr><td>Annually</td><td>1</td><td>12%</td><td>2</td></tr>
+                    <tr><td>Quarterly</td><td>4</td><td>3%</td><td>8</td></tr>
+                    <tr><td>Monthly</td><td>12</td><td>1%</td><td>24</td></tr>
                 </tbody></table></div>
             </section>
             <section class="note-section">
@@ -211,7 +456,8 @@
                 <h3>2. Compare account offers fairly</h3>
                 <p>For RM1,000 at a nominal annual rate of 6% over one year, monthly compounding produces a slightly higher balance than annual compounding.</p>
                 <div class="table-wrap"><table><thead><tr><th scope="col">Account</th><th scope="col">Method</th><th scope="col">Final balance</th></tr></thead><tbody>
-                    <tr><td>A</td><td>6% compounded annually</td><td>RM1,060.00</td></tr><tr><td>B</td><td>6% compounded monthly</td><td>RM1,061.68</td></tr>
+                    <tr><td>A</td><td>6% compounded annually</td><td>RM1,060.00</td></tr>
+                    <tr><td>B</td><td>6% compounded monthly</td><td>RM1,061.68</td></tr>
                 </tbody></table></div>
                 <p>The effective annual rate (EAR) expresses the actual annual growth caused by compounding:</p>
                 <div class="formula">EAR = (1 + r/m)<sup>m</sup> &minus; 1</div>
@@ -253,11 +499,22 @@
                 <h3><%= Server.HtmlEncode(Convert.ToString(currentQuestion["QuestionText"])) %></h3>
                 <div class="question-options">
                     <% for (int i = 0; i < 4; i++) { %>
-                        <label><input type="radio" name="answer" value="<%= i %>" <%= currentSelectedLetter == ((char)(65 + i)).ToString() ? "checked=\"checked\"" : "" %> <%= wasCorrect ? "disabled=\"disabled\"" : "" %> required="required" /><span><span class="choice-letter"><%= (char)('A' + i) %>.</span> <%= Server.HtmlEncode(Convert.ToString(currentQuestion[optionColumns[i]])) %></span></label>
+                        <label>
+                            <input type="radio"
+                                   name="answer"
+                                   value="<%= i %>"
+                                   <%= currentSelectedLetter == ((char)(65 + i)).ToString() ? "checked=\"checked\"" : "" %>
+                                   <%= wasCorrect ? "disabled=\"disabled\"" : "" %>
+                                   />
+                            <span>
+                                <span class="choice-letter"><%= (char)('A' + i) %>.</span>
+                                <%= Server.HtmlEncode(Convert.ToString(currentQuestion[optionColumns[i]])) %>
+                            </span>
+                        </label>
                     <% } %>
                     <% if (!wasCorrect) { %>
                     <div class="quiz-actions">
-                        <button class="answer-button" type="submit" name="action" value="check"><% if (hasSubmitted && !wasCorrect && !showAnswer) { %>Try again<% } else { %>Check answer<% } %></button>
+                        <button class="answer-button" type="submit" name="action" value="check" onclick="return checkAnswerSelection(this);"><% if (hasSubmitted && !wasCorrect && !showAnswer) { %>Try again<% } else { %>Check answer<% } %></button>
                         <button class="answer-button show-answer-button" type="submit" name="action" value="show" formnovalidate="formnovalidate">Show answer</button>
                     </div>
                     <% } %>
@@ -296,7 +553,14 @@
             <% if (!courseComplete && String.IsNullOrEmpty(questionLoadError)) { %>
                 <div class="question-navigation">
                     <button class="answer-button" type="submit" name="action" value="previous" formnovalidate="formnovalidate" <% if (questionIndex == 0) { %>disabled="disabled"<% } %>>Previous question</button>
-                    <button class="answer-button" type="submit" name="action" value="next" formnovalidate="formnovalidate" <% if (!wasCorrect) { %>disabled="disabled"<% } %>><% if (questionIndex == currentQuestionCount - 1) { %>Finish course<% } else { %>Next question<% } %></button>
+                    <button class="answer-button" type="submit" name="action" value="next"
+                            formnovalidate="formnovalidate" <% if (!wasCorrect) { %>disabled="disabled"<% } %>>
+                        <% if (questionIndex == currentQuestionCount - 1) { %>
+                            Finish course
+                        <% } else { %>
+                            Next question
+                        <% } %>
+                    </button>
                 </div>
             <% } %>
         </section>
@@ -322,8 +586,28 @@
             <% } %>
         </nav>
     </main>
-    <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %><script>window.addEventListener('load', function () { var target = document.getElementById('<%= isContinuing ? "course-content" : "quick-review" %>'); if (target) { target.scrollIntoView(); } });</script><% } %>
+    <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %>
+    <script>
+        window.addEventListener('load', function () {
+            var targetId = isContinuing ? 'course-content' : 'quick-review';
+            var target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView();
+            }
+        });
+    </script>
+    <% } %>
 
+<script>
+    function checkAnswerSelection(button) {
+        if (button.form.querySelector('input[name=answer]:checked')) {
+            return true;
+        }
+
+        window.alert('Please choose an answer before checking.');
+        return false;
+    }
+</script>
 </div>
 
 </asp:Content>
