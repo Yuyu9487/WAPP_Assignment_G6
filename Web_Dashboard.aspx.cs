@@ -21,14 +21,14 @@ public partial class Web_Dashboard : System.Web.UI.Page
         }
         if(!IsPostBack)
         {
-            int userid = Convert.ToInt32(Session["UserId"]);
+            int userId = Convert.ToInt32(Session["UserId"]);
 
-            using(DatabaseHelper db = new DatabaseHelper())
+            using (DatabaseHelper db = new DatabaseHelper())
             {
-                DataTable dt = db = new DatabaseHelper();
+                DataTable dt = db.GetUserByID(userId);
                 //get user info from database
 
-                if(dt.Rows.Count == 0l)
+                if (dt.Rows.Count == 0l)
                 {
                     Session.Clear();
                     Session.Abandon();
@@ -36,30 +36,18 @@ public partial class Web_Dashboard : System.Web.UI.Page
                     Context.ApplicationInstance.CompleteRequest();
                     return;
                 }
+
+                DataRow user = dt.Rows[0];
+
+                //display user info
+                lbl_welcomeName.Text = Session["UserName"].ToString() + "!";
+                lbl_username_profile.Text = Session["UserName"].ToString();
+                lbl_email_profile.Text = Session["UserEmail"].ToString();
+
+                Session["UserName"] = user["Name"].ToString();
+                Session["UserEmail"] = user["Email"].ToString();
             }
-
-            DataRow user = dt.Rows[0];
-
-            //display user info
-            lbl_welcomeName.Text = Session["UserName"].ToString() + "!";
-            lbl_username_profile.Text = Session["UserName"].ToString();
-            lbl_email_profile.Text = Session["UserEmail"].ToString();
-
-            Session["UserName"] = user["Name"].ToString();
-            Session["UserEmail"] = user["Email"].ToString();
         }
     }
 
-    protected void btn_saveEmail_Click(object sender, EventArgs e)
-    {
-        if (Session["UserId"] == null)
-        {
-            Response.Redirect("~/Web_signUp.aspx");
-            return;
-        }
-
-        int userId = Convert.ToInt32(Session["UserId"]);
-        string newEmail = txt_email_profile.Text.Trim();
-        string currentPassword = txt_emailPassword;
-    }
 }
