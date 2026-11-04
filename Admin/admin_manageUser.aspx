@@ -21,8 +21,8 @@
                 </asp:RadioButtonList>
             </p>
             <p>
-                <asp:Button ID="SearchButton" runat="server" OnClick="SearchButton_Click" Text="Search" />
-                <asp:Button ID="ResetFilterButton" runat="server" OnClick="ResetFilterButton_Click" Text="Reset" />
+                <asp:Button ID="SearchButton" runat="server" OnClick="SearchButton_Click" Text="Search" class="custom-button" />
+                <asp:Button ID="ResetFilterButton" runat="server" OnClick="ResetFilterButton_Click" Text="Reset" class="custom-button" />
             </p>
             <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%" AllowPaging="True" AllowSorting="True">
                 <Columns>
@@ -43,9 +43,9 @@
                 <SortedDescendingHeaderStyle BackColor="#93451F" />
             </asp:GridView>
             <br />
-            <asp:Button ID="AddCardButton" runat="server" Text="Add" OnClick="AddCardButton_Click" />
-            <asp:Button ID="EditCardButton" runat="server" Text="Edit" OnClick="EditCardButton_Click" />
-            <asp:Button ID="DeleteUser" runat="server" Text="Delete" OnClick="DeleteUser_Click" />
+            <asp:Button ID="AddCardButton" runat="server" Text="Add" OnClick="AddCardButton_Click" class="custom-button" />
+            <asp:Button ID="EditCardButton" runat="server" Text="Edit" OnClick="EditCardButton_Click" class="custom-button" />
+            <asp:Button ID="DeleteUser" runat="server" Text="Delete" OnClick="DeleteUser_Click" class="custom-button" />
             <br />
             <br />
             
@@ -99,11 +99,11 @@
                     </tr>
                     <tr>
                         <td class="right">
-                            <asp:Button ID="AddResetButton" runat="server" Text="Reset" OnClick="AddResetButton_Click" />
+                            <asp:Button ID="AddResetButton" runat="server" Text="Reset" OnClick="AddResetButton_Click" class="custom-button" />
                         </td>
                         <td></td>
                         <td class="left">
-                            <asp:Button ID="AddSubmitButton" runat="server" Text="Submit" OnClick="AddSubmitButton_Click" ValidationGroup="AddUser" />
+                            <asp:Button ID="AddSubmitButton" runat="server" Text="Submit" OnClick="AddSubmitButton_Click" ValidationGroup="AddUser" class="custom-button" />
                         </td>
                     </tr>
                 </table>
@@ -150,11 +150,11 @@
                     </tr>
                     <tr>
                         <td class="right">
-                            <asp:Button ID="EditResetButton" runat="server" Text="Reset" OnClick="EditResetButton_Click" />
+                            <asp:Button ID="EditResetButton" runat="server" Text="Reset" OnClick="EditResetButton_Click" class="custom-button" />
                         </td>
                         <td></td>
                         <td class="left">
-                            <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" OnClick="EditSubmitButton_Click" ValidationGroup="EditUser" />
+                            <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" OnClick="EditSubmitButton_Click" ValidationGroup="EditUser" class="custom-button" />
                         </td>
                     </tr>
                 </table>
