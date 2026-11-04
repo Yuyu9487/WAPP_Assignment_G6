@@ -638,7 +638,7 @@
     <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %>
     <script>
         window.addEventListener('load', function () {
-            var targetId = isContinuing ? 'course-content' : 'quick-review';
+            var targetId = '<%= isContinuing ? "course-content" : "quick-review" %>';
             var target = document.getElementById(targetId);
             if (target) {
                 target.scrollIntoView();
