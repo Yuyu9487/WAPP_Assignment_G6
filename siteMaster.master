@@ -36,8 +36,8 @@
                 <%--hyperlink resources--%>
                 <asp:HyperLink ID="hyperlink_resources" runat="server" NavigateUrl="~/Learning_Resouce/LearningResource.aspx" Text="Resources" ForeColor="White"/>
 
-                <%--hyperlink resources--%>
                 <asp:HyperLink ID="hyperlink_manageUser" runat="server" NavigateUrl="~/Admin/admin_manageUser.aspx" Text="Manage Users" ForeColor="White" Visible="false"/>
+                <asp:HyperLink ID="hyperlink_manageQuestion" runat="server" NavigateUrl="~/Admin/admin_manageQuestion.aspx" Text="Manage Questions" ForeColor="White" Visible="false"/>
 
                 </div>
 
