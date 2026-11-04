@@ -64,6 +64,13 @@ public partial class Web_Dashboard : System.Web.UI.Page
     {
         panel_edit_email.Visible=false;
         panel_edit_password.Visible=true;
+
+        txt_confirm_password.Text="";
+        txt_new_password.Text="";
+        txt_confirm_password.Text="";
+
+        lbl_password_message.Text="";
+        lbl_email_message.Text="";
     }
 
     protected void btn_save_email_Click(object sender, EventArgs e)
@@ -296,4 +303,20 @@ public partial class Web_Dashboard : System.Web.UI.Page
         }
     }
 
+    protected void btn_cancel_password_Click(object sender, EventArgs e)
+    {
+        panel_edit_password.Visible = false;
+        lbl_password_message.Text = "";
+        txt_current_password.Text = "";
+        txt_new_password.Text = "";
+        txt_confirm_password.Text = "";
+    }
+
+    protected void btn_cancel_email_Click(object sender, EventArgs e)
+    {
+        panel_edit_email.Visible = false;
+        lbl_email_message.Text = "";
+        txt_edit_email.Text = "";
+        txt_email_password.Text = "";
+    }
 }
