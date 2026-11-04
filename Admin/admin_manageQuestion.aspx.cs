@@ -9,13 +9,18 @@ public partial class admin_manageQuestion : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
-        courseIdFilterRBL.SelectedIndex = 0;
 
+    }
+
+    protected bool isCourseSelected()
+    {
+        if (courseIdFilterRBL.SelectedIndex > -1 && courseIdFilterRBL.SelectedIndex < courseIdFilterRBL.Items.Count) return true;
+        return false;
     }
 
     protected bool isTableSelected()
     {
-        if (QuestionTable.SelectedIndex != -1 && QuestionTable.SelectedIndex < QuestionTable.Rows.Count) return true;
+        if (QuestionTable.SelectedIndex > -1 && QuestionTable.SelectedIndex < QuestionTable.Rows.Count) return true;
         return false;
     }
 
@@ -33,12 +38,12 @@ public partial class admin_manageQuestion : System.Web.UI.Page
     {
         if (isTableSelected())
         {
-            EditQuestionIdText.Text = QuestionTable.SelectedRow.Cells[1].Text;
-            EditQuestionTextText.Text = QuestionTable.SelectedRow.Cells[2].Text;
-            EditQuestionAText.Text = QuestionTable.SelectedRow.Cells[3].Text;
-            EditQuestionBText.Text = QuestionTable.SelectedRow.Cells[4].Text;
-            EditQuestionCText.Text = QuestionTable.SelectedRow.Cells[5].Text;
-            EditQuestionDText.Text = QuestionTable.SelectedRow.Cells[6].Text;
+            EditQuestionIdText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[1].Text);
+            EditQuestionTextText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[2].Text);
+            EditQuestionAText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[3].Text);
+            EditQuestionBText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[4].Text);
+            EditQuestionCText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[5].Text);
+            EditQuestionDText.Text = HttpUtility.HtmlDecode(QuestionTable.SelectedRow.Cells[6].Text);
             switch (QuestionTable.SelectedRow.Cells[7].Text)
             {
                 case "A":
@@ -108,7 +113,7 @@ public partial class admin_manageQuestion : System.Web.UI.Page
         Page.Validate("AddQuestion");
         if (!Page.IsValid) return;
 
-        if (!isTableSelected()) return;
+        if (!isCourseSelected()) return;
 
         int courseId = Convert.ToInt32(courseIdFilterRBL.SelectedValue);
 
@@ -133,7 +138,7 @@ public partial class admin_manageQuestion : System.Web.UI.Page
         Page.Validate("EditQuestion");
         if (!Page.IsValid) return;
 
-        if (!isTableSelected()) return;
+        if (!isCourseSelected()) return;
 
         int questionId = Convert.ToInt32(EditQuestionIdText.Text);
         int courseId = Convert.ToInt32(courseIdFilterRBL.SelectedValue);

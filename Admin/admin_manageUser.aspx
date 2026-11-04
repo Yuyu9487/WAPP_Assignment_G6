@@ -45,7 +45,7 @@
             <br />
             <asp:Button ID="AddCardButton" runat="server" Text="Add" OnClick="AddCardButton_Click" class="custom-button" />
             <asp:Button ID="EditCardButton" runat="server" Text="Edit" OnClick="EditCardButton_Click" class="custom-button" />
-            <asp:Button ID="DeleteUser" runat="server" Text="Delete" OnClick="DeleteUser_Click" class="custom-button" />
+            <asp:Button ID="DeleteUser" runat="server" Text="Delete" OnClick="DeleteUser_Click" class="custom-button" OnClientClick="return confirm('Do you want to delete this user?')" />
             <br />
             <br />
             
@@ -103,7 +103,7 @@
                         </td>
                         <td></td>
                         <td class="left">
-                            <asp:Button ID="AddSubmitButton" runat="server" Text="Submit" OnClick="AddSubmitButton_Click" ValidationGroup="AddUser" class="custom-button" />
+                            <asp:Button ID="AddSubmitButton" runat="server" Text="Submit" OnClick="AddSubmitButton_Click" ValidationGroup="AddUser" class="custom-button" OnClientClick="return confirm('Do you want to add new user?')" />
                         </td>
                     </tr>
                 </table>
@@ -154,7 +154,7 @@
                         </td>
                         <td></td>
                         <td class="left">
-                            <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" OnClick="EditSubmitButton_Click" ValidationGroup="EditUser" class="custom-button" />
+                            <asp:Button ID="EditSubmitButton" runat="server" Text="Submit" OnClick="EditSubmitButton_Click" ValidationGroup="EditUser" class="custom-button" OnClientClick="return confirm('Do you want to edit this user?')" />
                         </td>
                     </tr>
                 </table>
