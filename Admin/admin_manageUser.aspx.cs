@@ -9,8 +9,8 @@ public partial class admin_manageUser : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (Session["Role"] == null || Session["Role"].ToString() != "Admin")
-            Response.Redirect("Default.aspx");
+        if (Session["UserRole"] == null || Session["UserRole"].ToString() != "Admin")
+            Response.Redirect("~/Default.aspx");
     }
 
     protected bool isTableSelected()
