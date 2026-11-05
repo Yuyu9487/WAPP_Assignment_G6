@@ -22,7 +22,7 @@
             <div style="display:flex; align-items:center; gap:50px;">
 
                 <%--HyperLink brief --%>
-                <asp:HyperLink ID="hyperlink_brief" runat="server" NavigateUrl="~/Web_Brief.aspx" Text="Brief" ForeColor="White"/>
+                <asp:HyperLink ID="hyperlink_brief" runat="server" NavigateUrl="~/Default.aspx" Text="Brief" ForeColor="White"/>
 
                 <%--hyperlink about us --%>
                 <asp:HyperLink ID="hyperlink_aboutUs" runat="server" NavigateUrl="~/Web_About.aspx" Text="About Us" ForeColor="White"/>

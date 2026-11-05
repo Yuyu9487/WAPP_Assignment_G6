@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/siteMaster.master" CodeFile="Web_Brief.aspx.cs" Inherits="Default2" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/siteMaster.master" CodeFile="Default.aspx.cs" Inherits="Default" %>
 
 <%--website brief content--%>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
