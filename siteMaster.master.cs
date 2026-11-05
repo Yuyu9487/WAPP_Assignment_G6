@@ -17,6 +17,7 @@ public partial class siteMaster : System.Web.UI.MasterPage
             if (Session["UserRole"].ToString() == "Admin")
             {
                 hyperlink_manageUser.Visible = true;
+                hyperlink_manageQuestion.Visible = true;
             }
         }
         else

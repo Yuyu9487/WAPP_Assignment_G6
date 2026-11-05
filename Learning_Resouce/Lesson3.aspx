@@ -1,5 +1,9 @@
 <%@ Page Language="C#" MasterPageFile="~/siteMaster.master" ResponseEncoding="utf-8" %>
 
+<asp:Content ID="LessonStyles" ContentPlaceHolderID="head" runat="server">
+    <link href="Lessons.css" rel="stylesheet" />
+</asp:Content>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 <%
     // Lesson-specific content remains here; quiz logic lives in App_Code/LessonQuizState.cs.
@@ -36,78 +40,7 @@
     System.Data.DataRow currentQuestion = quiz.CurrentQuestion;
 %>
 
-<style>
-        * { box-sizing: border-box; }
-        .lesson-page { margin: 0; padding: 28px; background: #f4f7fb; color: #243247; font-family: Arial, sans-serif; }
-        .lesson-page main { max-width: 1100px; margin: 0 auto; padding: 42px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px #17365d12; }
-        .eyebrow, .panel-label { color: #65809b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-        .hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; padding-bottom: 30px; border-bottom: 1px solid #e2eaf2; }
-        .lesson-page h1 { margin: 10px 0 14px; color: #1e5b91; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
-        .intro { max-width: 680px; margin: 0; color: #53677e; font-size: 1.08rem; line-height: 1.65; }
-        .course-panel { min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid #cfe2f5; border-radius: 12px; background: linear-gradient(145deg, #edf6ff, #f7fbff); }
-        .course-panel strong { margin: 10px 0 6px; color: #174f80; font-size: 1.25rem; }
-        .course-panel span:last-child { color: #53677e; line-height: 1.5; }
-        .lesson-content { padding: 28px 0; }
-        .lesson-page h2 { margin: 0 0 14px; color: #243b56; font-size: 1.55rem; }
-        .lesson-content p { max-width: 900px; color: #53677e; font-size: 1rem; line-height: 1.7; }
-        .lesson-page ul { margin: 14px 0 0; padding-left: 24px; color: #3f536a; line-height: 1.8; }
-        .lesson-note { padding: 28px; border: 1px solid #dce7f1; border-radius: 12px; background: #fff; }
-        .lesson-note > .lesson-page h2 { margin-bottom: 22px; }
-        .note-section { margin-top: 24px; }
-        .note-section h3 { margin: 0 0 10px; color: #1e5b91; font-size: 1.2rem; }
-        .note-section p { max-width: 100%; margin: 8px 0; color: #3f536a; line-height: 1.65; overflow-wrap: anywhere; }
-        .note-callout { padding: 12px 16px; border-left: 4px solid #4c8fe8; border-radius: 4px; background: #f3f8fe; color: #3f536a; }
-        .formula { max-width: 100%; margin: 16px 0; padding: 18px; border-radius: 9px; background: #f3f8fe; color: #174f80; font-size: 1.25rem; font-weight: 700; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
-        .savings-chart-wrap { margin: 18px 0; padding: 12px; overflow-x: auto; border-radius: 10px; background: #eef7fa; }
-        .savings-chart { display: block; width: 100%; min-width: 560px; height: auto; }
-        .savings-chart text { fill: #53677e; font: 12px Arial, sans-serif; }
-        .savings-chart .gridline { stroke: #d8e5eb; stroke-width: 1; }
-        .savings-chart .axis { stroke: #91a7b4; stroke-width: 1.5; }
-        .savings-chart .total-line { fill: none; stroke: #14717d; stroke-width: 3.5; }
-        .savings-chart .deposits-line { fill: none; stroke: #d18a2d; stroke-width: 3; stroke-dasharray: 6 5; }
-        .savings-chart .total-point { fill: #14717d; }
-        .savings-chart .legend-total { fill: #14717d; }
-        .savings-chart .legend-deposits { fill: #b8751e; }
-        .chart-caption { margin: 8px 2px 0; color: #60758a; font-size: .85rem; line-height: 1.5; }
-        .table-wrap { margin: 14px 0; overflow-x: auto; }
-        .lesson-note table { width: 100%; border-collapse: collapse; color: #3f536a; font-size: .95rem; }
-        .lesson-note th, .lesson-note td { padding: 12px 14px; border: 1px solid #d8e2ec; text-align: left; }
-        .lesson-note th { background: #edf4fa; color: #243b56; }
-        .lesson-note tbody tr:nth-child(even) { background: #f8fbfe; }
-        .question-panel { padding: 26px 28px; border: 1px solid #cfe2f5; border-radius: 12px; background: #f3f8fe; scroll-margin-top: 20px; }
-        .question-panel .lesson-page h2 { margin: 8px 0 10px; }
-        .question-panel > p { margin: 0 0 16px; color: #53677e; line-height: 1.6; }
-        .question-progress { height: 8px; margin: 20px 0 8px; overflow: hidden; border-radius: 99px; background: #e2ebf4; }
-        .question-progress span { display: block; height: 100%; border-radius: inherit; background: #3b82d0; }
-        .progress-copy, .question-number { color: #65809b; font-size: .85rem; font-weight: 700; }
-        .question-number { text-transform: uppercase; letter-spacing: .08em; }
-        .question-options label { display: flex; align-items: flex-start; gap: 12px; margin: 10px 0; padding: 14px 16px; border: 1px solid #d8e5f1; border-radius: 9px; background: #fff; cursor: pointer; line-height: 1.5; }
-        .question-options label:hover { border-color: #8ebde8; }
-        .question-options input { margin: 3px 0 0; accent-color: #1e5b91; }
-        .choice-letter { color: #65809b; font-weight: 700; }
-        .quiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
-        .question-navigation { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
-        .question-navigation button:disabled { opacity: .5; cursor: not-allowed; }
-        .answer-button, .continue-button { display: inline-block; margin-top: 8px; padding: 12px 18px; border: 1px solid #1e5b91; border-radius: 8px; background: #1e5b91; color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; text-decoration: none; }
-        .answer-button:hover, .continue-button:hover { background: #174f80; }
-        .show-answer-button { border-color: #1e5b91; background: #fff; color: #174f80; }
-        .show-answer-button:hover { background: #e8f3ff; }
-        .feedback { margin-top: 18px; padding: 16px 18px; border-radius: 9px; line-height: 1.55; }
-        .feedback.correct { border: 1px solid #a9dfc0; background: #effaf3; color: #215f3b; }
-        .feedback.retry { border: 1px solid #f0d29b; background: #fff8e9; color: #76520b; }
-        .feedback.revealed { border: 1px solid #b7d8f4; background: #f0f7ff; color: #174f80; }
-        .feedback strong { display: block; margin-bottom: 4px; }
-        .completion { padding: 24px; border: 1px solid #a9dfc0; border-radius: 10px; background: #effaf3; color: #215f3b; }
-        .completion h3 { margin: 0 0 8px; color: #215f3b; }
-        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; }
-        .back-link { color: #1769aa; font-weight: 700; text-decoration: none; }
-        .back-link:hover { text-decoration: underline; }
-        .page-nav form { margin: 0; }
-        @media (max-width: 720px) { .lesson-page { padding: 14px; } .lesson-page main { padding: 26px 22px; } .hero { grid-template-columns: 1fr; gap: 22px; } .course-panel { min-height: 130px; } }
-        @media (max-width: 480px) { .page-nav { align-items: stretch; flex-direction: column; } .page-nav .continue-button { width: 100%; } .quiz-actions { align-items: stretch; flex-direction: column; } .quiz-actions button { width: 100%; } }
-    </style>
-
-<div class="lesson-page">
+<div class="lesson-page lesson3">
 
     <main>
         <input type="hidden" name="course" value="<%= activeCourse %>" />
@@ -159,15 +92,26 @@
                         <line class="gridline" x1="74" y1="170" x2="660" y2="170" /><line class="gridline" x1="74" y1="130" x2="660" y2="130" />
                         <line class="gridline" x1="74" y1="90" x2="660" y2="90" /><line class="gridline" x1="74" y1="50" x2="660" y2="50" />
                         <line class="axis" x1="74" y1="50" x2="74" y2="250" /><line class="axis" x1="74" y1="250" x2="660" y2="250" />
-                        <text x="16" y="254">0</text><text x="16" y="214">1,500</text><text x="16" y="174">3,000</text>
-                        <text x="16" y="134">4,500</text><text x="16" y="94">6,000</text><text x="16" y="54">7,500</text>
+                        <text x="16" y="254">0</text>
+                        <text x="16" y="214">1,500</text>
+                        <text x="16" y="174">3,000</text>
+                        <text x="16" y="134">4,500</text>
+                        <text x="16" y="94">6,000</text>
+                        <text x="16" y="54">7,500</text>
                         <polyline class="deposits-line" points="74,250 191,218 308,186 425,154 542,122 659,90" />
                         <polyline class="total-line" points="74,250 191,217.1 308,182.2 425,145.1 542,105.7 659,64.0" />
-                        <circle class="total-point" cx="74" cy="250" r="3.5" /><circle class="total-point" cx="191" cy="217.1" r="3.5" />
-                        <circle class="total-point" cx="308" cy="182.2" r="3.5" /><circle class="total-point" cx="425" cy="145.1" r="3.5" />
-                        <circle class="total-point" cx="542" cy="105.7" r="3.5" /><circle class="total-point" cx="659" cy="64" r="3.5" />
-                        <text x="68" y="270">0</text><text x="185" y="270">1</text><text x="302" y="270">2</text>
-                        <text x="419" y="270">3</text><text x="536" y="270">4</text><text x="653" y="270">5</text>
+                        <circle class="total-point" cx="74" cy="250" r="3.5" />
+                        <circle class="total-point" cx="191" cy="217.1" r="3.5" />
+                        <circle class="total-point" cx="308" cy="182.2" r="3.5" />
+                        <circle class="total-point" cx="425" cy="145.1" r="3.5" />
+                        <circle class="total-point" cx="542" cy="105.7" r="3.5" />
+                        <circle class="total-point" cx="659" cy="64" r="3.5" />
+                        <text x="68" y="270">0</text>
+                        <text x="185" y="270">1</text>
+                        <text x="302" y="270">2</text>
+                        <text x="419" y="270">3</text>
+                        <text x="536" y="270">4</text>
+                        <text x="653" y="270">5</text>
                         <text x="342" y="294">Years</text>
                         <line x1="430" y1="22" x2="460" y2="22" stroke="#14717d" stroke-width="3.5" /><text class="legend-total" x="466" y="26">Total savings</text>
                         <line x1="555" y1="22" x2="585" y2="22" stroke="#d18a2d" stroke-width="3" stroke-dasharray="6 5" /><text class="legend-deposits" x="591" y="26">Deposits only</text>
@@ -199,7 +143,10 @@
                 <p>For a constant deposit D made at the end of each month and a positive monthly rate j, use:</p>
                 <div class="formula">FV = D &times; [(1 + j)<sup>n</sup> &minus; 1] &divide; j</div>
                 <div class="table-wrap"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
-                    <tr><td>D</td><td>Deposit at each month end</td><td>RM200</td></tr><tr><td>j</td><td>Interest rate per month</td><td>0.005</td></tr><tr><td>n</td><td>Number of monthly deposits</td><td>12</td></tr><tr><td>FV</td><td>Total value at the end</td><td>Unknown</td></tr>
+                    <tr><td>D</td><td>Deposit at each month end</td><td>RM200</td></tr>
+                    <tr><td>j</td><td>Interest rate per month</td><td>0.005</td></tr>
+                    <tr><td>n</td><td>Number of monthly deposits</td><td>12</td></tr>
+                    <tr><td>FV</td><td>Total value at the end</td><td>Unknown</td></tr>
                 </tbody></table></div>
                 <p class="note-callout"><strong>If the monthly rate is 0:</strong> use FV = D x n. Do not divide by zero.</p>
             </section>
@@ -262,11 +209,22 @@
                 <h3><%= Server.HtmlEncode(Convert.ToString(currentQuestion["QuestionText"])) %></h3>
                 <div class="question-options">
                     <% for (int i = 0; i < 4; i++) { %>
-                        <label><input type="radio" name="answer" value="<%= i %>" <%= currentSelectedLetter == ((char)(65 + i)).ToString() ? "checked=\"checked\"" : "" %> <%= wasCorrect ? "disabled=\"disabled\"" : "" %> required="required" /><span><span class="choice-letter"><%= (char)('A' + i) %>.</span> <%= Server.HtmlEncode(Convert.ToString(currentQuestion[optionColumns[i]])) %></span></label>
+                        <label>
+                            <input type="radio"
+                                   name="answer"
+                                   value="<%= i %>"
+                                   <%= currentSelectedLetter == ((char)(65 + i)).ToString() ? "checked=\"checked\"" : "" %>
+                                   <%= wasCorrect ? "disabled=\"disabled\"" : "" %>
+                                   />
+                            <span>
+                                <span class="choice-letter"><%= (char)('A' + i) %>.</span>
+                                <%= Server.HtmlEncode(Convert.ToString(currentQuestion[optionColumns[i]])) %>
+                            </span>
+                        </label>
                     <% } %>
                     <% if (!wasCorrect) { %>
                     <div class="quiz-actions">
-                        <button class="answer-button" type="submit" name="action" value="check"><% if (hasSubmitted && !wasCorrect && !showAnswer) { %>Try again<% } else { %>Check answer<% } %></button>
+                        <button class="answer-button" type="submit" name="action" value="check" onclick="return checkAnswerSelection(this);"><% if (hasSubmitted && !wasCorrect && !showAnswer) { %>Try again<% } else { %>Check answer<% } %></button>
                         <button class="answer-button show-answer-button" type="submit" name="action" value="show" formnovalidate="formnovalidate">Show answer</button>
                     </div>
                     <% } %>
@@ -305,7 +263,14 @@
             <% if (!courseComplete && String.IsNullOrEmpty(questionLoadError)) { %>
                 <div class="question-navigation">
                     <button class="answer-button" type="submit" name="action" value="previous" formnovalidate="formnovalidate" <% if (questionIndex == 0) { %>disabled="disabled"<% } %>>Previous question</button>
-                    <button class="answer-button" type="submit" name="action" value="next" formnovalidate="formnovalidate" <% if (!wasCorrect) { %>disabled="disabled"<% } %>><% if (questionIndex == currentQuestionCount - 1) { %>Finish course<% } else { %>Next question<% } %></button>
+                    <button class="answer-button" type="submit" name="action" value="next"
+                            formnovalidate="formnovalidate" <% if (!wasCorrect) { %>disabled="disabled"<% } %>>
+                        <% if (questionIndex == currentQuestionCount - 1) { %>
+                            Finish course
+                        <% } else { %>
+                            Next question
+                        <% } %>
+                    </button>
                 </div>
             <% } %>
         </section>
@@ -331,8 +296,31 @@
             <% } %>
         </nav>
     </main>
-    <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %><script>window.addEventListener('load', function () { var target = document.getElementById('<%= isContinuing ? "course-content" : "quick-review" %>'); if (target) { target.scrollIntoView(); } });</script><% } %>
+    <% if (hasSubmitted || isContinuing || (Request.HttpMethod == "POST" && (Request.Form["action"] == "next" || Request.Form["action"] == "previous"))) { %>
+    <script>
+        window.addEventListener('load', function () {
+            var targetId = '<%= isContinuing ? "course-content" : "quick-review" %>';
+            var target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView();
+            }
+        });
+    </script>
+    <% } %>
 
+<script>
+    function checkAnswerSelection(button) {
+        if (button.form.querySelector('input[name=answer]:checked')) {
+            return true;
+        }
+
+        window.alert('Please choose an answer before checking.');
+        return false;
+    }
+</script>
 </div>
 
 </asp:Content>
+
+
+
