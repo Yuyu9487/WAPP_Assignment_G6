@@ -4,7 +4,6 @@ using System.Data;
 using System.Web;
 using System.Web.SessionState;
 
-// Shared controller for Lesson1.aspx through Lesson4.aspx (ASP.NET Web Site, C# 5).
 public sealed class LessonQuizState
 {
     public int CourseIdStart;

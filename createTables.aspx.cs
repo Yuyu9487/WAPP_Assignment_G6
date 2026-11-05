@@ -29,10 +29,6 @@ public partial class createTables : System.Web.UI.Page
         }
     }
 
-    // =========================================
-    // CREATE DATABASE IF IT DOES NOT EXIST
-    // =========================================
-
     private void CreateDatabase()
     {
         string folder = Server.MapPath("~/App_Data");
@@ -96,10 +92,6 @@ public partial class createTables : System.Web.UI.Page
             }
         }
     }
-
-    // =========================================
-    // CREATE ALL 7 TABLES
-    // =========================================
 
     private void CreateTables(string cs)
     {
