@@ -234,7 +234,7 @@ public partial class createTestData : System.Web.UI.Page
             if (!db.UserExists("yuyu@gmail.com"))
             {
                 db.AddUser("yuyu", "yuyu@gmail.com",
-                    PasswordHasher.Hash("123456789012"), "Student");
+                    PasswordHasher.Hash("123456789012"), "Admin");
             }
         }
     }

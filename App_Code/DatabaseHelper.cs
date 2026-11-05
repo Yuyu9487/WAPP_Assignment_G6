@@ -228,7 +228,8 @@ public sealed class DatabaseHelper : IDisposable
     {
         DataTable questions = new DataTable();
         using (SqlCommand cmd = Command(
-            "SELECT [QuestionsID], [QuestionText], [OptionA], [OptionB], [OptionC], [OptionD], [Answer] FROM dbo.Question WHERE [CourseId] = @CourseId ORDER BY [QuestionsID]",
+            "SELECT [QuestionsID], [QuestionText], [OptionA], [OptionB], [OptionC], [OptionD], [Answer] " +
+            "FROM dbo.Question WHERE [CourseId] = @CourseId ORDER BY [QuestionsID]",
             P("@CourseId", SqlDbType.Int, CourseId)))
         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
             adapter.Fill(questions);

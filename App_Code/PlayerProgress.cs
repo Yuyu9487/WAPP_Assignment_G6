@@ -4,8 +4,6 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-// Put this file in App_Code/PlayerProgress.cs
-// Requires UNIQUE(UserId, QuestionId) on dbo.UserAnswer.
 public static class PlayerProgress
 {
     private static string ConnectionString

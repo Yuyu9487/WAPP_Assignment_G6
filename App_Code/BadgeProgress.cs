@@ -3,10 +3,9 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-// Save in App_Code/BadgeProgress.cs.
 public static class BadgeProgress
 {
-    // Returns true only when a new badge was actually awarded.
+    //Returns true only when a new badge was actually awarded.
     public static bool TryAwardBadge(int userId, int badgeId, int firstCourseId, int lastCourseId, int expectedQuestions)
     {
         if (userId <= 0) return false;
@@ -66,8 +65,7 @@ public static class BadgeProgress
         }
     }
 
-    // Award Badge 1 (First Step) once to any registered user.
-    // Returns true only if this call grants the badge.
+    //Award Badge 1 (First Step) once to any registered user.
     public static bool TryAwardFirstStepBadge(int userId)
     {
         if (userId <= 0) return false;
@@ -115,8 +113,7 @@ public static class BadgeProgress
         }
     }
 
-    // Award Badge 6 when the student owns all four lesson-completion badges (2, 3, 4, 5).
-    // Returns true only when Badge 6 is newly awarded.
+    //Award Badge 6 when the student owns all four lesson-completion badges (2, 3, 4, 5).
     public static bool TryAwardAllCoursesBadge(int userId)
     {
         if (userId <= 0) return false;
