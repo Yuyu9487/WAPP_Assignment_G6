@@ -36,7 +36,7 @@
         <%--vission--%>
         <div style="margin-bottom:65px">
             <h2 style="font-size:18px; line-height:1.5; margin:0;">
-                Our Vission
+                Our Vision
             </h2>
 
             <p style="font-size:18px; line-height:1.5; margin:0;">
