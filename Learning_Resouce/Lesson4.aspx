@@ -206,7 +206,7 @@
         <section class="question-panel" id="quick-review">
             <div class="panel-label">Course <%= activeCourse + 1 %> practice</div>
             <h2>Check your understanding</h2>
-            <p>Answer all 10 questions. Correct answers unlock the next question; incorrect answers let you retry. You can reveal an answer without moving on.</p>
+            <p>Answer the questions. Correct answers unlock the next question; incorrect answers let you retry. You can reveal an answer without moving on.</p>
             <% if (!String.IsNullOrEmpty(questionLoadError)) { %>
                 <div class="feedback retry" role="alert"><strong>Quiz unavailable.</strong> <%= Server.HtmlEncode(questionLoadError) %></div>
             <% } else if (!courseComplete) { %>
@@ -239,7 +239,7 @@
             <% } else { %>
                 <div class="completion" role="status">
                     <h3>Course <%= activeCourse + 1 %> complete!</h3>
-                    <% if (activeCourse < 2) { %><p>You answered all 10 questions correctly. Continue to Course <%= activeCourse + 2 %> below.</p><% } else { %><p>You completed all three monthly-deposit savings courses. Great work!</p><% } %>
+                    <% if (activeCourse < 2) { %><p>You answered all questions correctly. Continue to Course <%= activeCourse + 2 %> below.</p><% } else { %><p>You completed all three monthly-deposit savings courses. Great work!</p><% } %>
                 </div>
             <% } %>
             <% if (badgeAwarded) { %>

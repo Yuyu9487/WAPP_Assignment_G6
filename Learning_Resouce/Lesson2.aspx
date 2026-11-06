@@ -47,9 +47,9 @@
         <input type="hidden" name="question" value="<%= questionIndex %>" />
         <header class="hero" id="course-top">
             <div>
-                <div class="eyebrow">Lesson 2 � Course <%= activeCourse + 1 %> of 3</div>
+                <div class="eyebrow">Lesson 2 &middot; Course <%= activeCourse + 1 %> of 3</div>
                 <h1><%= Server.HtmlEncode(courseNames[activeCourse]) %></h1>
-                <p class="intro">Study each course tutorial, then answer its 10 questions. Continue through all three parts of the Compound Interest learning pack.</p>
+                <p class="intro">Study each course tutorial, then answer the questions. Continue through all three parts of the Compound Interest learning pack.</p>
                 <p class="intro"><%= isLoggedIn ? "Signed in: correct answers are saved to your account." : "Guest mode: progress is only saved for this browser session." %></p>
             </div>
             <aside class="course-panel">
@@ -200,7 +200,7 @@
         <section class="question-panel" id="quick-review">
             <div class="panel-label">Course <%= activeCourse + 1 %> practice</div>
             <h2>Check your understanding</h2>
-            <p>Answer all 10 questions. Correct answers unlock the next question; incorrect answers let you retry. You can reveal an answer without moving on.</p>
+            <p>Answer the questions. Correct answers unlock the next question; incorrect answers let you retry. You can reveal an answer without moving on.</p>
             <% if (!String.IsNullOrEmpty(questionLoadError)) { %>
                 <div class="feedback retry" role="alert"><strong>Quiz unavailable.</strong> <%= Server.HtmlEncode(questionLoadError) %></div>
             <% } else if (!courseComplete) { %>
@@ -233,7 +233,7 @@
             <% } else { %>
                 <div class="completion" role="status">
                     <h3>Course <%= activeCourse + 1 %> complete!</h3>
-                    <% if (activeCourse < 2) { %><p>You answered all 10 questions correctly. Continue to Course <%= activeCourse + 2 %> below.</p><% } else { %><p>You completed all three compound interest courses. Great work!</p><% } %>
+                    <% if (activeCourse < 2) { %><p>You answered all questions correctly. Continue to Course <%= activeCourse + 2 %> below.</p><% } else { %><p>You completed all three compound interest courses. Great work!</p><% } %>
                 </div>
             <% } %>
             <% if (badgeAwarded) { %>
