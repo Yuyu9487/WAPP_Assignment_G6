@@ -171,4 +171,9 @@ public partial class dashboard : System.Web.UI.Page
         txt_edit_email.Text = "";
         txt_email_password.Text = "";
     }
+
+    protected void valid_collide_email_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+
+    }
 }

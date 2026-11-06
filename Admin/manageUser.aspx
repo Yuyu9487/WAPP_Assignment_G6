@@ -85,6 +85,7 @@
                         <td style="width: 90%">
                             <asp:TextBox ID="AddUserPassword2Text" runat="server" Width="70%" BorderStyle="Solid" TextMode="Password"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserPassword2" runat="server" ControlToValidate="AddUserPassword2Text" ErrorMessage="*Missing Re-type Password" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
+                            <asp:CompareValidator ID="valid_password_match" runat="server" ControlToCompare="AddUserPasswordText" ControlToValidate="AddUserPassword2Text" ErrorMessage="*Passwords are no match" ForeColor="Red" ValidationGroup="AddUser"></asp:CompareValidator>
                         </td>
                     </tr>
                     <tr>
