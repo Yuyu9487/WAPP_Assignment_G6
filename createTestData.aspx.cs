@@ -5,8 +5,6 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-// All lesson, course and question content is stored in this C# file.
-// No CurriculumData.sql or extra ASP.NET page is required.
 public partial class createTestData : System.Web.UI.Page
 {
     protected void btnSeed_Click(object sender, EventArgs e)
@@ -119,7 +117,7 @@ public partial class createTestData : System.Web.UI.Page
                     }
                 }
             }
-            AddDemoUsers(); // create missing users
+            AddDemoUsers(); 
             GrantRegistrationBadges(); // give badge 1 only, without duplicates
 
             statusLabel.Text = "Success! Set up 4 lessons, 12 courses, 120 questions, 6 badges and 3 demo users with First Step badges.";
