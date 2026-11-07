@@ -67,7 +67,10 @@ public partial class signUp : System.Web.UI.Page
                         System.Diagnostics.Trace.TraceError("First Step badge: " + badgeEx);
                     }
                     //go to dashboard
-                    Response.Redirect("~/Web_Dashboard.aspx", false);
+                    if (user["Role"].ToString() == "Admin")
+                        Response.Redirect("~/Admin/dashboard.aspx", false);
+                    else
+                        Response.Redirect("~/Web_Dashboard.aspx", false);
                     Context.ApplicationInstance.CompleteRequest();
                 }
                 else

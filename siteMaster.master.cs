@@ -17,8 +17,8 @@ public partial class siteMaster : System.Web.UI.MasterPage
             btn_logOut.Visible = true;
             if (Session["UserRole"].ToString() == "Admin")
             {
-                hyperlink_dashboard.NavigateUrl = "Admin/Web_Dashboard.aspx";
-                profile_icon.NavigateUrl = "Admin/Web_Dashboard.aspx";
+                hyperlink_dashboard.NavigateUrl = "~/Admin/Web_Dashboard.aspx";
+                profile_icon.NavigateUrl = "~/Admin/Web_Dashboard.aspx";
                 hyperlink_manageUser.Visible = true;
                 hyperlink_manageQuestion.Visible = true;
             }
