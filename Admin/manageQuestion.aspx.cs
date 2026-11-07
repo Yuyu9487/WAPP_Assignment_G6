@@ -140,7 +140,7 @@ public partial class manageQuestion : System.Web.UI.Page
         Page.Validate("EditQuestion");
         if (!Page.IsValid) return;
 
-        if (!isCourseSelected()) return;
+        if (!isCourseSelected() || !isTableSelected()) return;
 
         int questionId = Convert.ToInt32(EditQuestionIdText.Text);
         int courseId = Convert.ToInt32(courseIdFilterRBL.SelectedValue);

@@ -109,6 +109,7 @@ public partial class manageUser : System.Web.UI.Page
         Page.Validate("EditUser");
         if (!Page.IsValid) return;
 
+        if (!isTableSelected()) return;
         int userID = Convert.ToInt32(EditUserIdText.Text);
         using (DatabaseHelper db = new DatabaseHelper())
         {
