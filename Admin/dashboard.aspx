@@ -10,10 +10,10 @@
 
         <h2 style="font-size:28px;">My Profile</h2>
         <div style="display:flex; align-items:center; gap:20px;">
-            <asp:Image ID="img_profile" runat="server" ImageUrl= "images/signin_icon.png" Width="55px" Height="60px" />
+            <asp:Image ID="img_profile" runat="server" ImageUrl= "~/images/signin_icon.png" Width="55px" Height="60px" />
             <div>
                 <asp:Label ID="lbl_username_profile" runat="server" Text="User Name" Font-Size="20px" />
-                <p>LongDuit Learner</p>
+                <p>LongDuit Admin</p>
 
             </div>
         </div>
@@ -22,7 +22,7 @@
         <h3>Email</h3>
         <div style="display:flex; align-items:center; gap:100px;">
             <asp:Label ID="lbl_email_profile" runat="server" Text="email" />
-            <asp:Button ID="btn_edit_email" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" class="custom-button" OnClick="btn_edit_email_Click" />
+            <asp:Button ID="btn_edit_email" runat="server" Text="Edit" class="custom-button" OnClick="btn_edit_email_Click" />
         </div>
 
         <asp:Panel ID="panel_edit_email" runat="server" Visible="false" Style="margin-top:15px;">
@@ -61,7 +61,7 @@
         <h3>Password</h3>
         <div style="display:flex; align-items:center; gap:100px">
             <asp:Label ID="lbl_password_display" runat="server" Text="password" />
-            <asp:Button ID="btn_edit_password" runat="server" Text="Edit" Width="85px" Height="38px" BackColor="#CAD3DB" class="custom-button" OnClick="btn_edit_password_Click" />
+            <asp:Button ID="btn_edit_password" runat="server" Text="Edit" class="custom-button" OnClick="btn_edit_password_Click" />
         </div>
 
         <asp:Panel ID="panel_edit_password" runat="server" Visible="false" Style="margin-top:15px;" >

@@ -72,6 +72,9 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void btn_save_email_Click(object sender, EventArgs e)
     {
+        Page.Validate("EditEmail");
+        if (!Page.IsValid) return;
+
         int userId = Convert.ToInt32(Session["UserId"]);
         string newEmail = txt_edit_email.Text.Trim();
         using (DatabaseHelper db = new DatabaseHelper())
@@ -91,6 +94,9 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void btn_save_password_Click(object sender, EventArgs e)
     {
+        Page.Validate("EditPassword");
+        if (!Page.IsValid) return;
+
         int userId = Convert.ToInt32(Session["UserId"]);
 
         string newPassword = txt_new_password.Text.Trim();
