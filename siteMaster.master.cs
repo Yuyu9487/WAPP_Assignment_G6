@@ -12,10 +12,13 @@ public partial class siteMaster : System.Web.UI.MasterPage
         if (Session["UserId"] != null)
         {
             //user is signed in
+            hyperlink_dashboard.NavigateUrl = "~/Web_Dashboard.aspx";
             profile_icon.NavigateUrl = "~/Web_Dashboard.aspx";
             btn_logOut.Visible = true;
             if (Session["UserRole"].ToString() == "Admin")
             {
+                hyperlink_dashboard.NavigateUrl = "Admin/Web_Dashboard.aspx";
+                profile_icon.NavigateUrl = "Admin/Web_Dashboard.aspx";
                 hyperlink_manageUser.Visible = true;
                 hyperlink_manageQuestion.Visible = true;
             }
