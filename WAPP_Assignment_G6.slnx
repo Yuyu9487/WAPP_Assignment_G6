@@ -2,7 +2,7 @@
   <Configurations>
     <BuildType Name="Debug" />
   </Configurations>
-  <Project Path="." Type="Website" DisplayName="WAPP_Assignment_G6" Id="3cba6740-3f33-49ac-adf8-b15ed7c05ae4">
+  <Project Path="." Type="Website" DisplayName="WAPP_Assignment_G6" Id="79d9b8ab-3cc9-380d-978b-1e33b85621e8">
     <Properties Name="WebsiteProperties">
       <Property Name="Debug.AspNetCompiler.Debug" Value="&quot;True&quot;" />
       <Property Name="Debug.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />

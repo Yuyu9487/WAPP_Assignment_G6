@@ -41,7 +41,7 @@
                     <td class="right">Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Current Password" OnTextChanged="txt_email_password_TextChanged" Width="500px" />
+                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Current Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_email_password" runat="server" ControlToValidate="txt_email_password" ErrorMessage="*Missing password" ForeColor="Red" ValidationGroup="EditEmail"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_email_password" runat="server" ErrorMessage="*Incorrect password" ForeColor="Red" ValidationGroup="EditEmail" ControlToValidate="txt_email_password" OnServerValidate="valid_email_password_ServerValidate"></asp:CustomValidator>
                     </td>

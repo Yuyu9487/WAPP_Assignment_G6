@@ -73,7 +73,7 @@
         <asp:TextBox ID="txt_new_password" runat="server" TextMode="Password" placeholder="New Password" />
         <asp:TextBox ID="txt_confirm_password" runat="server" TextMode="Password" placeholder="Confirm New Password" />
         <asp:Button ID="btn_save_password" runat="server" Text="Save Password" OnClick="btn_save_password_Click" />
-        <asp:Button ID="btn_cancel_password" runat="server" Text="Cancel" CaauseValidation="false" OnClick="btn_cancel_password_Click" />
+        <asp:Button ID="btn_cancel_password" runat="server" Text="Cancel" CausesValidation="false" OnClick="btn_cancel_password_Click" />
     </asp:Panel>
 
     <asp:Label ID="lbl_password_message" runat="server" ForeColor="Red"  />
@@ -120,7 +120,7 @@
         </div>
 
         <%--no badge message--%>
-        <asp:Label ID="lbl_no_badges" runat="server" Visible="false" Text="No badges earned yet. Start learning to unlock achievements!" FoneColor="#666666" />
+        <asp:Label ID="lbl_no_badges" runat="server" Visible="false" Text="No badges earned yet. Start learning to unlock achievements!" ForeColor="#666666" />
 
     </asp:Panel>
 

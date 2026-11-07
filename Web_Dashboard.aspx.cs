@@ -67,7 +67,7 @@ public partial class Web_Dashboard : System.Web.UI.Page
 
         txt_confirm_password.Text="";
         txt_new_password.Text="";
-        txt_confirm_password.Text="";
+        txt_current_password.Text="";
 
         lbl_password_message.Text="";
         lbl_email_message.Text="";
