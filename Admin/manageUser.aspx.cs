@@ -11,6 +11,7 @@ public partial class manageUser : System.Web.UI.Page
     {
         if (Session["UserRole"] == null || Session["UserRole"].ToString() != "Admin")
             Response.Redirect("~/Default.aspx");
+            Context.ApplicationInstance.CompleteRequest();
     }
 
     protected bool isTableSelected()
@@ -93,9 +94,9 @@ public partial class manageUser : System.Web.UI.Page
         using (DatabaseHelper db = new DatabaseHelper())
         {
             db.AddUser(
-                AddUserNameText.Text,
-                AddUserEmailText.Text,
-                PasswordHasher.Hash(AddUserPasswordText.Text),
+                AddUserNameText.Text.Trim(),
+                AddUserEmailText.Text.Trim(),
+                PasswordHasher.Hash(AddUserPasswordText.Text.Trim()),
                 AddUserRuleRBL.SelectedItem.Text
                 );
         }
@@ -113,8 +114,8 @@ public partial class manageUser : System.Web.UI.Page
         {
             db.UpdateUser(
                 userID,
-                EditUserNameText.Text,
-                EditUserEmailText.Text,
+                EditUserNameText.Text.Trim(),
+                EditUserEmailText.Text.Trim(),
                 EditUserRuleRBL.SelectedItem.Text);
         }
         UserTable.DataBind();
@@ -124,7 +125,7 @@ public partial class manageUser : System.Web.UI.Page
     {
         using (DatabaseHelper db = new DatabaseHelper())
         {
-            int count = db.SelectUserWithEmail(AddUserEmailText.Text);
+            int count = db.SelectUserWithEmail(AddUserEmailText.Text.Trim());
             if (count > 0) args.IsValid = false;
             else args.IsValid = true;
         }
@@ -135,7 +136,7 @@ public partial class manageUser : System.Web.UI.Page
         int userID = Convert.ToInt32(EditUserIdText.Text);
         using (DatabaseHelper db = new DatabaseHelper())
         {
-            int count = db.SelectUserWithEmail(userID, EditUserEmailText.Text);
+            int count = db.SelectUserWithEmail(userID, EditUserEmailText.Text.Trim());
             if (count > 0) args.IsValid = false;
             else args.IsValid = true;
         }
@@ -167,5 +168,13 @@ public partial class manageUser : System.Web.UI.Page
         EmailFilter.Text = "";
         RoleFilter.ClearSelection();
         UserTable.DataBind();
+    }
+
+    protected void UserTable_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if(EditUserCard.Visible == true)
+        {
+            resetEditUserCard();
+        }
     }
 }
