@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div>
-        <div class="header">
+        <div class="card">
             <h1>Admin</h1>
             <h3>Manage Users</h3>
         </div>
@@ -49,13 +49,13 @@
             <br />
             <br />
             
-            <asp:Panel ID="AddUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
-                <asp:Label ID="AddUserCardTitle" runat="server" Text="Add User" CssClass="center" Font-Bold="True"></asp:Label>
-                <table border="0" style="width: 96%">
+            <asp:Panel ID="AddUserCard" runat="server" CssClass="card" Visible="False">
+                <asp:Label ID="AddUserCardTitle" runat="server" Text="Add User" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
+                <table border="0" style="display: block">
                     <tr>
                         <td class="right">User Name</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddUserNameText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserName" runat="server" ControlToValidate="AddUserNameText" ErrorMessage="*Missing Name" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
                         </td>
@@ -74,7 +74,7 @@
                     <tr>
                         <td class="right">User Password</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddUserPasswordText" runat="server" Width="70%" BorderStyle="Solid" TextMode="Password"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserPassword" runat="server" ControlToValidate="AddUserPasswordText" ErrorMessage="*Missing Password" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
                         </td>
@@ -82,16 +82,16 @@
                     <tr>
                         <td class="right">User Re-type Password</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddUserPassword2Text" runat="server" Width="70%" BorderStyle="Solid" TextMode="Password"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserPassword2" runat="server" ControlToValidate="AddUserPassword2Text" ErrorMessage="*Missing Re-type Password" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
                             <asp:CompareValidator ID="valid_password_match" runat="server" ControlToCompare="AddUserPasswordText" ControlToValidate="AddUserPassword2Text" ErrorMessage="*Passwords are no match" ForeColor="Red" ValidationGroup="AddUser"></asp:CompareValidator>
                         </td>
                     </tr>
                     <tr>
-                        <td class="auto-style1">User Email</td>
-                        <td class="auto-style2">:</td>
-                        <td class="auto-style3">
+                        <td class="right">User Email</td>
+                        <td>:</td>
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddUserEmailText" runat="server" Width="70%" BorderStyle="Solid" TextMode="Email"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
                             <asp:RegularExpressionValidator ID="valid_format_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="AddUser"></asp:RegularExpressionValidator>
@@ -110,20 +110,20 @@
                 </table>
             </asp:Panel>
 
-            <asp:Panel ID="EditUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
-                <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit User" CssClass="center" Font-Bold="True"></asp:Label>
-                <table border="0" style="width: 96%">
+            <asp:Panel ID="EditUserCard" runat="server" CssClass="card" Visible="False">
+                <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit User" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
+                <table border="0" style="display: block">
                     <tr>
                         <td class="right">User ID</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditUserIdText" runat="server" Width="70%" BorderStyle="Solid" ReadOnly="True"></asp:TextBox>
                         </td>
                     </tr>
                     <tr>
                         <td class="right">User Name</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditUserNameText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditUserName" runat="server" ControlToValidate="EditUserNameText" ErrorMessage="*Missing Name" ForeColor="Red" ValidationGroup="EditUser"></asp:RequiredFieldValidator>
                         </td>
@@ -140,9 +140,9 @@
                         </td>
                     </tr>
                     <tr>
-                        <td class="auto-style1">User Email</td>
-                        <td class="auto-style2">:</td>
-                        <td class="auto-style4">
+                        <td class="right">User Email</td>
+                        <td>:</td>
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditUserEmailText" runat="server" Width="70%" BorderStyle="Solid" TextMode="Email"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="EditUser"></asp:RequiredFieldValidator>
                             <asp:RegularExpressionValidator ID="valid_format_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="EditUser"></asp:RegularExpressionValidator>
@@ -169,23 +169,4 @@
             <asp:ControlParameter ControlID="RoleFilter" ConvertEmptyStringToNull="False" Name="Role" PropertyName="SelectedValue" Type="String" />
         </SelectParameters>
     </asp:SqlDataSource>
-</asp:Content>
-<asp:Content ID="Content2" runat="server" contentplaceholderid="head">
-    <style type="text/css">
-        .auto-style1 {
-            text-align: right;
-            height: 49px;
-        }
-        .auto-style2 {
-            height: 49px;
-        }
-        .auto-style3 {
-            text-align: left;
-            height: 49px;
-        }
-        .auto-style4 {
-            width: 90%;
-            height: 49px;
-        }
-    </style>
 </asp:Content>

@@ -2,12 +2,13 @@
     background-color: antiquewhite
 }
 
-.header {
-    border-bottom: 4px solid Black;
-}
-
 .card {
-    padding: 12px;
+    display: block;
+    border-radius: 35px;
+    padding: 10px 3%;
+    margin: 20px 10px;
+    background: #CAD3DB;
+    color: black;
 }
 
 .right {

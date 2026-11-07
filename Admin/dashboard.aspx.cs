@@ -100,7 +100,6 @@ public partial class dashboard : System.Web.UI.Page
         int userId = Convert.ToInt32(Session["UserId"]);
 
         string newPassword = txt_new_password.Text.Trim();
-        string confirmPassword = txt_confirm_password.Text.Trim();
 
         using (DatabaseHelper db = new DatabaseHelper())
         {
@@ -157,7 +156,7 @@ public partial class dashboard : System.Web.UI.Page
     protected void valid_email_password_ServerValidate(object source, ServerValidateEventArgs args)
     {
         int userId = Convert.ToInt32(Session["UserId"]);
-        string password = txt_email_password.Text.Trim();
+        string password = txt_email_password.Text;
         using (DatabaseHelper db = new DatabaseHelper())
         {
             DataTable dt = db.GetUserByID(userId);
@@ -172,7 +171,7 @@ public partial class dashboard : System.Web.UI.Page
     protected void valid_edit_oldPassword_ServerValidate(object source, ServerValidateEventArgs args)
     {
         int userId = Convert.ToInt32(Session["UserId"]);
-        string password = txt_old_password.Text.Trim();
+        string password = txt_old_password.Text;
         using (DatabaseHelper db = new DatabaseHelper())
         {
             DataTable dt = db.GetUserByID(userId);
@@ -186,7 +185,7 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void valid_edit_newPasswordLen_ServerValidate(object source, ServerValidateEventArgs args)
     {
-        string password = txt_old_password.Text.Trim();
+        string password = txt_old_password.Text;
         if(password.Length >= 12) args.IsValid = true;
         else args.IsValid = false;
     }

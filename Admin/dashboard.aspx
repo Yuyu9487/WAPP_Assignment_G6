@@ -1,31 +1,28 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/siteMaster.master" CodeFile="dashboard.aspx.cs" Inherits="dashboard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <asp:Panel ID="panel_dashboard" runat="server" Style="background-color:#CAD3DB; border-radius: 35px; padding:30px 25px; margin: 30px 15px;">
+    <asp:Panel ID="panel_dashboard" runat="server" CssClass="card">
         <h3>My Dashboard</h3>
         <h1> Welcome Back, <asp:Label ID="lbl_welcomeName" runat="server" /></h1>
     </asp:Panel>
 
-    <asp:Panel ID="panel_profile" runat="server" Style="padding:10px 40px; margin-top:20px;">
-
+    <asp:Panel ID="panel_profile" runat="server" Style="padding:10px 30px">
         <h2 style="font-size:28px;">My Profile</h2>
         <div style="display:flex; align-items:center; gap:20px;">
             <asp:Image ID="img_profile" runat="server" ImageUrl= "~/images/signin_icon.png" Width="55px" Height="60px" />
             <div>
                 <asp:Label ID="lbl_username_profile" runat="server" Text="User Name" Font-Size="20px" />
                 <p>LongDuit Admin</p>
-
             </div>
         </div>
         
-        <%--edit email--%>
         <h3>Email</h3>
-        <div style="display:flex; align-items:center; gap:100px;">
+        <div style="display:flex; align-items:center; gap:20px;">
             <asp:Label ID="lbl_email_profile" runat="server" Text="email" />
             <asp:Button ID="btn_edit_email" runat="server" Text="Edit" class="custom-button" OnClick="btn_edit_email_Click" />
         </div>
 
-        <asp:Panel ID="panel_edit_email" runat="server" Visible="false" Style="margin-top:15px;">
+        <asp:Panel ID="panel_edit_email" runat="server" Visible="false" CssClass="card" >
             <table>
                 <tr>
                     <td class="right">New Email</td>
@@ -41,7 +38,7 @@
                     <td class="right">Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Current Password" Width="500px" />
+                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_email_password" runat="server" ControlToValidate="txt_email_password" ErrorMessage="*Missing password" ForeColor="Red" ValidationGroup="EditEmail"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_email_password" runat="server" ErrorMessage="*Incorrect password" ForeColor="Red" ValidationGroup="EditEmail" ControlToValidate="txt_email_password" OnServerValidate="valid_email_password_ServerValidate"></asp:CustomValidator>
                     </td>
@@ -57,20 +54,19 @@
             </table>
         </asp:Panel>
 
-        <%--edit password--%>
         <h3>Password</h3>
-        <div style="display:flex; align-items:center; gap:100px">
+        <div style="display:flex; align-items:center; gap:20px">
             <asp:Label ID="lbl_password_display" runat="server" Text="password" />
             <asp:Button ID="btn_edit_password" runat="server" Text="Edit" class="custom-button" OnClick="btn_edit_password_Click" />
         </div>
 
-        <asp:Panel ID="panel_edit_password" runat="server" Visible="false" Style="margin-top:15px;" >
+        <asp:Panel ID="panel_edit_password" runat="server" Visible="false" CssClass="card" >
             <table>
                 <tr>
                     <td class="right">Old Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_old_password" runat="server" TextMode="Password" placeholder="Current Password" Width="500px" />
+                        <asp:TextBox ID="txt_old_password" runat="server" TextMode="Password" placeholder="Old Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_edit_oldPassword" runat="server" ControlToValidate="txt_old_password" ErrorMessage="*Missing old password" ForeColor="Red" ValidationGroup="EditPassword"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_edit_oldPassword" runat="server" ControlToValidate="txt_old_password" ErrorMessage="*Incorrect password" ForeColor="Red" OnServerValidate="valid_edit_oldPassword_ServerValidate" ValidationGroup="EditPassword"></asp:CustomValidator>
                     </td>

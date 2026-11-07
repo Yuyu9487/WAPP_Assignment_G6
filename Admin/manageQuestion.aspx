@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div>
-        <div class="header">
+        <div class="card">
             <h1>Admin</h1>
             <h3>Manage Questions</h3>
         </div>
@@ -45,13 +45,13 @@
             <br />
             <br />
             
-            <asp:Panel ID="AddQuestionCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
+            <asp:Panel ID="AddQuestionCard" runat="server" CssClass="card" Visible="False">
                 <asp:Label ID="AddUserCardTitle" runat="server" Text="Add Question" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
-                <table border="0" style="width: 96%">
+                <table border="0" style="display: block">
                     <tr>
                         <td class="right">Question</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddQuestionTextText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddQuestionText" runat="server" ControlToValidate="AddQuestionTextText" ErrorMessage="*Missing Question" ForeColor="Red" ValidationGroup="AddQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -67,7 +67,7 @@
                     <tr>
                         <td class="right">Option B</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddQuestionBText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddQuestionB" runat="server" ControlToValidate="AddQuestionBText" ErrorMessage="*Missing Option B" ForeColor="Red" ValidationGroup="AddQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -75,7 +75,7 @@
                     <tr>
                         <td class="right">Option C</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddQuestionCText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddQuestionC" runat="server" ControlToValidate="AddQuestionCText" ErrorMessage="*Missing Option C" ForeColor="Red" ValidationGroup="AddQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -83,7 +83,7 @@
                     <tr>
                         <td class="right">Option D</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="AddQuestionDText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddQuestionD" runat="server" ControlToValidate="AddQuestionDText" ErrorMessage="*Missing Option D" ForeColor="Red" ValidationGroup="AddQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -91,7 +91,7 @@
                     <tr>
                         <td class="right">Answer</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:RadioButtonList ID="AddQuestionAnswerRBL" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem>A</asp:ListItem>
                                 <asp:ListItem>B</asp:ListItem>
@@ -113,20 +113,20 @@
                 </table>
             </asp:Panel>
 
-            <asp:Panel ID="EditQuestionCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
+            <asp:Panel ID="EditQuestionCard" runat="server" CssClass="card" Visible="False">
                 <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit Question" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
-                <table border="0" style="width: 96%">
+                <table border="0" style="display: block">
                     <tr>
-                        <td class="auto-style1">Question ID</td>
-                        <td class="auto-style2">:</td>
-                        <td class="auto-style3">
+                        <td class="right">Question ID</td>
+                        <td>:</td>
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditQuestionIdText" runat="server" Width="70%" BorderStyle="Solid" ReadOnly="True"></asp:TextBox>
                         </td>
                     </tr>
                     <tr>
                         <td class="right">Question</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditQuestionTextText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditQuestionText" runat="server" ControlToValidate="EditQuestionTextText" ErrorMessage="*Missing Question" ForeColor="Red" ValidationGroup="EditQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -142,7 +142,7 @@
                     <tr>
                         <td class="right">Option B</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditQuestionBText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditQuestionB" runat="server" ControlToValidate="EditQuestionBText" ErrorMessage="*Missing Option B" ForeColor="Red" ValidationGroup="EditQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -150,7 +150,7 @@
                     <tr>
                         <td class="right">Option C</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditQuestionCText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditQuestionC" runat="server" ControlToValidate="EditQuestionCText" ErrorMessage="*Missing Option C" ForeColor="Red" ValidationGroup="EditQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -158,7 +158,7 @@
                     <tr>
                         <td class="right">Option D</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:TextBox ID="EditQuestionDText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditQuestionD" runat="server" ControlToValidate="EditQuestionDText" ErrorMessage="*Missing Option D" ForeColor="Red" ValidationGroup="EditQuestion"></asp:RequiredFieldValidator>
                         </td>
@@ -166,7 +166,7 @@
                     <tr>
                         <td class="right">Answer</td>
                         <td>:</td>
-                        <td style="width: 90%">
+                        <td style="width: 90%" class="left">
                             <asp:RadioButtonList ID="EditQuestionAnswerRBL" runat="server" RepeatDirection="Horizontal">
                                 <asp:ListItem>A</asp:ListItem>
                                 <asp:ListItem>B</asp:ListItem>
@@ -196,19 +196,4 @@
             <asp:ControlParameter ControlID="courseIdFilterRBL" Name="CourseId" PropertyName="SelectedValue" Type="Int32" />
         </SelectParameters>
     </asp:SqlDataSource>
-</asp:Content>
-<asp:Content ID="Content2" runat="server" contentplaceholderid="head">
-    <style type="text/css">
-        .auto-style1 {
-            text-align: right;
-            height: 26px;
-        }
-        .auto-style2 {
-            height: 26px;
-        }
-        .auto-style3 {
-            width: 90%;
-            height: 26px;
-        }
-    </style>
 </asp:Content>
