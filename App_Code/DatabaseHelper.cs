@@ -1,10 +1,9 @@
 using System;
+using System.Activities.Statements;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-// Place this file in App_Code for an ASP.NET Web Site (CodeFile) project.
-// Uses one connection and an optional transaction for all operations.
 public sealed class DatabaseHelper : IDisposable
 {
     private readonly SqlConnection connection;
@@ -45,17 +44,17 @@ public sealed class DatabaseHelper : IDisposable
         if (transaction != null) Rollback();
         connection.Dispose();
     }
-
+    //create parameter without needing to write its size
     private static SqlParameter P(string name, SqlDbType type, object value)
     {
         return P(name, type, value, 0);
     }
-
+    //with optional size
     private static SqlParameter P(string name, SqlDbType type, object value, int size)
     {
         SqlParameter p = new SqlParameter(name, type);
-        if (size != 0) p.Size = size;
-        p.Value = value ?? DBNull.Value;
+        if (size != 0) p.Size = size; //set if provided
+        p.Value = value ?? DBNull.Value; //assign the value, or use DBNull.Value if it is null
         return p;
     }
 
