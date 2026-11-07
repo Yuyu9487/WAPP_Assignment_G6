@@ -35,12 +35,12 @@ public partial class manageUser : System.Web.UI.Page
         {
             EditUserIdText.Text = UserTable.SelectedRow.Cells[1].Text;
             EditUserNameText.Text = UserTable.SelectedRow.Cells[2].Text;
-            if (UserTable.SelectedRow.Cells[3].Text == "Student")
+            EditUserEmailText.Text = UserTable.SelectedRow.Cells[3].Text;
+            if (UserTable.SelectedRow.Cells[4].Text == "Student")
                 EditUserRuleRBL.SelectedIndex = 0;
-            else if (UserTable.SelectedRow.Cells[3].Text == "Admin")
+            else if (UserTable.SelectedRow.Cells[4].Text == "Admin")
                 EditUserRuleRBL.SelectedIndex = 1;
             else EditUserRuleRBL.SelectedIndex = -1;
-            EditUserEmailText.Text = UserTable.SelectedRow.Cells[4].Text;
         }
     }
 

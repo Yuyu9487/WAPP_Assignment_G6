@@ -9,11 +9,8 @@
         <div>
             <br />
             <h2>Users Table</h2>
-            <p>User Name:
-                <asp:TextBox ID="NameFilter" runat="server" OnTextChanged="NameFilter_TextChanged" Width="20%"></asp:TextBox>
-&nbsp;User Email:
-                <asp:TextBox ID="EmailFilter" runat="server" OnTextChanged="EmailFilter_TextChanged" Width="40%"></asp:TextBox>
-            </p>
+            <p>User Name:<asp:TextBox ID="NameFilter" runat="server" OnTextChanged="NameFilter_TextChanged" Width="40%"></asp:TextBox></p>
+            <p>User Email:<asp:TextBox ID="EmailFilter" runat="server" OnTextChanged="EmailFilter_TextChanged" Width="40%"></asp:TextBox></p>
             <p>User Role:
                 <asp:RadioButtonList ID="RoleFilter" runat="server" OnSelectedIndexChanged="RoleFilter_SelectedIndexChanged">
                     <asp:ListItem>Student</asp:ListItem>
