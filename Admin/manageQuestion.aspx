@@ -9,8 +9,8 @@
         <div>
             <br />
             <h2>Question Table</h2>
-            <p>&nbsp;Course:
-                <asp:RadioButtonList ID="courseIdFilterRBL" runat="server" DataSourceID="SqlDataSource1" DataTextField="Title" DataValueField="CourseId" OnSelectedIndexChanged="courseIdFilterRBL_SelectedIndexChanged">
+            <p>Courses:
+                <asp:RadioButtonList ID="courseIdFilterRBL" runat="server" DataSourceID="SqlDataSource1" DataTextField="Title" DataValueField="CourseId" OnSelectedIndexChanged="courseIdFilterRBL_SelectedIndexChanged" AutoPostBack="True">
                 </asp:RadioButtonList>
             </p>
             <p>

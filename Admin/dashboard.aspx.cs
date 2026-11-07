@@ -185,7 +185,7 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void valid_edit_newPasswordLen_ServerValidate(object source, ServerValidateEventArgs args)
     {
-        string password = txt_old_password.Text;
+        string password = txt_new_password.Text;
         if(password.Length >= 12) args.IsValid = true;
         else args.IsValid = false;
     }
