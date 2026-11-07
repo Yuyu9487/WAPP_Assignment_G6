@@ -11,6 +11,7 @@ public partial class manageQuestion : System.Web.UI.Page
     {
         if (Session["UserRole"] == null || Session["UserRole"].ToString() != "Admin")
             Response.Redirect("~/Default.aspx");
+            Context.ApplicationInstance.CompleteRequest();
     }
 
     protected bool isCourseSelected()
@@ -70,16 +71,16 @@ public partial class manageQuestion : System.Web.UI.Page
     protected void AddCardButton_Click(object sender, EventArgs e)
     {
         // show add user card and hide edit user card
-        AddUserCard.Visible = true;
-        EditUserCard.Visible = false;
+        AddQuestionCard.Visible = true;
+        EditQuestionCard.Visible = false;
         resetAddQuestionCard();
     }
 
     protected void EditCardButton_Click(object sender, EventArgs e)
     {
         // show edit user card and hide add user card
-        AddUserCard.Visible = false;
-        EditUserCard.Visible = true;
+        AddQuestionCard.Visible = false;
+        EditQuestionCard.Visible = true;
         resetEditQuestionCard();
     }
 
@@ -94,8 +95,8 @@ public partial class manageQuestion : System.Web.UI.Page
             }
             QuestionTable.DataBind();
 
-            AddUserCard.Visible = false;
-            EditUserCard.Visible = false;
+            AddQuestionCard.Visible = false;
+            EditQuestionCard.Visible = false;
         }
     }
 
@@ -122,11 +123,11 @@ public partial class manageQuestion : System.Web.UI.Page
         {
             db.AddQuestion(
                 courseId,
-                AddQuestionTextText.Text,
-                AddQuestionAText.Text,
-                AddQuestionBText.Text,
-                AddQuestionCText.Text,
-                AddQuestionDText.Text,
+                AddQuestionTextText.Text.Trim(),
+                AddQuestionAText.Text.Trim(),
+                AddQuestionBText.Text.Trim(),
+                AddQuestionCText.Text.Trim(),
+                AddQuestionDText.Text.Trim(),
                 AddQuestionAnswerRBL.SelectedValue
             );
         }
@@ -149,11 +150,11 @@ public partial class manageQuestion : System.Web.UI.Page
             db.UpdateQuestion(
                 questionId,
                 courseId,
-                EditQuestionTextText.Text,
-                EditQuestionAText.Text,
-                EditQuestionBText.Text,
-                EditQuestionCText.Text,
-                EditQuestionDText.Text,
+                EditQuestionTextText.Text.Trim(),
+                EditQuestionAText.Text.Trim(),
+                EditQuestionBText.Text.Trim(),
+                EditQuestionCText.Text.Trim(),
+                EditQuestionDText.Text.Trim(),
                 EditQuestionAnswerRBL.SelectedValue
             );
         }
@@ -174,5 +175,13 @@ public partial class manageQuestion : System.Web.UI.Page
     protected void courseIdFilterRBL_SelectedIndexChanged(object sender, EventArgs e)
     {
         QuestionTable.DataBind();
+    }
+
+    protected void QuestionTable_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if(EditQuestionCard.Visible == true)
+        {
+            resetEditQuestionCard();
+        }
     }
 }

@@ -18,6 +18,10 @@ public partial class dashboard : System.Web.UI.Page
             Context.ApplicationInstance.CompleteRequest();
             return;
 
+        } else if (Session["UserRole"] == null || Session["UserRole"].ToString() != "Admin")
+        {
+            Response.Redirect("~/Default.aspx");
+            Context.ApplicationInstance.CompleteRequest();
         }
         if (!IsPostBack)
         {
@@ -68,32 +72,10 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void btn_save_email_Click(object sender, EventArgs e)
     {
-        panel_edit_email.Visible = true;
-
-        if (Session["UserId"] == null)
-        {
-            Response.Redirect("~/Web_signUp.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
-
         int userId = Convert.ToInt32(Session["UserId"]);
         string newEmail = txt_edit_email.Text.Trim();
-        string currentPassword = txt_email_password.Text;
         using (DatabaseHelper db = new DatabaseHelper())
         {
-            //find current user
-            DataTable dt = db.GetUserByID(userId);
-
-            string storedHash = dt.Rows[0]["Password"].ToString();
-
-            //verify current password
-            if (!PasswordHasher.Verify(currentPassword, storedHash))
-            {
-                return;
-            }
-
-            //update email
             int updated = db.UpdateUserEmail(userId, newEmail);
 
             if (updated == 1)
@@ -109,26 +91,10 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void btn_save_password_Click(object sender, EventArgs e)
     {
-        panel_edit_password.Visible = true;
-
-        if (Session["UserId"] == null)
-        {
-            Response.Redirect("~/Web_signUp.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
-            return;
-        }
-
         int userId = Convert.ToInt32(Session["UserId"]);
 
-        string currentPassword = txt_current_password.Text;
-        string newPassword = txt_new_password.Text;
-        string confirmPassword = txt_confirm_password.Text;
-
-        // Confirm new password
-        if (newPassword != confirmPassword)
-        {
-            return;
-        }
+        string newPassword = txt_new_password.Text.Trim();
+        string confirmPassword = txt_confirm_password.Text.Trim();
 
         using (DatabaseHelper db = new DatabaseHelper())
         {
@@ -150,7 +116,7 @@ public partial class dashboard : System.Web.UI.Page
             {
                 panel_edit_password.Visible = false;
 
-                txt_current_password.Text = "";
+                txt_old_password.Text = "";
                 txt_new_password.Text = "";
                 txt_confirm_password.Text = "";
             }
@@ -160,7 +126,7 @@ public partial class dashboard : System.Web.UI.Page
     protected void btn_cancel_password_Click(object sender, EventArgs e)
     {
         panel_edit_password.Visible = false;
-        txt_current_password.Text = "";
+        txt_old_password.Text = "";
         txt_new_password.Text = "";
         txt_confirm_password.Text = "";
     }
@@ -174,6 +140,48 @@ public partial class dashboard : System.Web.UI.Page
 
     protected void valid_collide_email_ServerValidate(object source, ServerValidateEventArgs args)
     {
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            int count = db.SelectUserWithEmail(txt_edit_email.Text.Trim());
+            if (count > 0) args.IsValid = false;
+            else args.IsValid = true;
+        }
+    }
 
+    protected void valid_email_password_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+        int userId = Convert.ToInt32(Session["UserId"]);
+        string password = txt_email_password.Text.Trim();
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            DataTable dt = db.GetUserByID(userId);
+
+            string storedHash = dt.Rows[0]["Password"].ToString();
+
+            if (PasswordHasher.Verify(password, storedHash)) args.IsValid = true;
+            else args.IsValid = false;
+        }
+    }
+
+    protected void valid_edit_oldPassword_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+        int userId = Convert.ToInt32(Session["UserId"]);
+        string password = txt_old_password.Text.Trim();
+        using (DatabaseHelper db = new DatabaseHelper())
+        {
+            DataTable dt = db.GetUserByID(userId);
+
+            string storedHash = dt.Rows[0]["Password"].ToString();
+
+            if (PasswordHasher.Verify(password, storedHash)) args.IsValid = true;
+            else args.IsValid = false;
+        }
+    }
+
+    protected void valid_edit_newPasswordLen_ServerValidate(object source, ServerValidateEventArgs args)
+    {
+        string password = txt_old_password.Text.Trim();
+        if(password.Length >= 12) args.IsValid = true;
+        else args.IsValid = false;
     }
 }

@@ -24,7 +24,7 @@
                 <asp:Button ID="SearchButton" runat="server" OnClick="SearchButton_Click" Text="Search" class="custom-button" />
                 <asp:Button ID="ResetFilterButton" runat="server" OnClick="ResetFilterButton_Click" Text="Reset" class="custom-button" />
             </p>
-            <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%" AllowPaging="True" AllowSorting="True">
+            <asp:GridView ID="UserTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="UserId" DataSourceID="SqlDataSource1" Width="100%" AllowPaging="True" AllowSorting="True" OnSelectedIndexChanged="UserTable_SelectedIndexChanged">
                 <Columns>
                     <asp:CommandField ShowSelectButton="True" />
                     <asp:BoundField DataField="UserId" HeaderText="UserId" InsertVisible="False" ReadOnly="True" SortExpression="UserId" />
@@ -92,7 +92,7 @@
                         <td class="auto-style1">User Email</td>
                         <td class="auto-style2">:</td>
                         <td class="auto-style3">
-                            <asp:TextBox ID="AddUserEmailText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
+                            <asp:TextBox ID="AddUserEmailText" runat="server" Width="70%" BorderStyle="Solid" TextMode="Email"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="AddUser"></asp:RequiredFieldValidator>
                             <asp:RegularExpressionValidator ID="valid_format_AddUserEmail" runat="server" ControlToValidate="AddUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="AddUser"></asp:RegularExpressionValidator>
                             <asp:CustomValidator ID="valid_collide_AddUserEmail" runat="server" ErrorMessage="*Email has been use" ForeColor="Red" OnServerValidate="valid_collide_AddUserEmail_ServerValidate" ValidationGroup="AddUser"></asp:CustomValidator>
@@ -143,7 +143,7 @@
                         <td class="auto-style1">User Email</td>
                         <td class="auto-style2">:</td>
                         <td class="auto-style4">
-                            <asp:TextBox ID="EditUserEmailText" runat="server" Width="70%" BorderStyle="Solid"></asp:TextBox>
+                            <asp:TextBox ID="EditUserEmailText" runat="server" Width="70%" BorderStyle="Solid" TextMode="Email"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="valid_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Missing Email" ForeColor="Red" ValidationGroup="EditUser"></asp:RequiredFieldValidator>
                             <asp:RegularExpressionValidator ID="valid_format_EditUserEmail" runat="server" ControlToValidate="EditUserEmailText" ErrorMessage="*Invalid Email" ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ValidationGroup="EditUser"></asp:RegularExpressionValidator>
                             <asp:CustomValidator ID="valid_collide_EditUserEmail" runat="server" ErrorMessage="*Email has been use" ForeColor="Red" OnServerValidate="valid_collide_EditUserEmail_ServerValidate" ValidationGroup="EditUser"></asp:CustomValidator>

@@ -17,7 +17,7 @@
                 <asp:Button ID="SearchButton" runat="server" OnClick="SearchButton_Click" Text="Search" class="custom-button" />
                 <asp:Button ID="ResetFilterButton" runat="server" OnClick="ResetFilterButton_Click" Text="Reset" class="custom-button" />
             </p>
-            <asp:GridView ID="QuestionTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="QuestionsID" DataSourceID="SqlDataSource2" Width="100%" AllowPaging="True" AllowSorting="True">
+            <asp:GridView ID="QuestionTable" runat="server" AutoGenerateColumns="False" BackColor="#DEBA84" BorderColor="#DEBA84" BorderStyle="None" BorderWidth="1px" CellPadding="3" CellSpacing="2" DataKeyNames="QuestionsID" DataSourceID="SqlDataSource2" Width="100%" AllowPaging="True" AllowSorting="True" OnSelectedIndexChanged="QuestionTable_SelectedIndexChanged">
                 <Columns>
                     <asp:CommandField ShowSelectButton="True" />
                     <asp:BoundField DataField="QuestionsID" HeaderText="QuestionsID" InsertVisible="False" ReadOnly="True" SortExpression="QuestionsID" />
@@ -45,7 +45,7 @@
             <br />
             <br />
             
-            <asp:Panel ID="AddUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
+            <asp:Panel ID="AddQuestionCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
                 <asp:Label ID="AddUserCardTitle" runat="server" Text="Add Question" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
                 <table border="0" style="width: 96%">
                     <tr>
@@ -113,7 +113,7 @@
                 </table>
             </asp:Panel>
 
-            <asp:Panel ID="EditUserCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
+            <asp:Panel ID="EditQuestionCard" runat="server" CssClass ="card" BackColor="#CCFFFF" BorderColor="#66FFFF" BorderStyle="Solid" BorderWidth="4px" Visible="False">
                 <asp:Label ID="EditUserCardTitle" runat="server" Text="Edit Question" CssClass="center" Font-Bold="True" Font-Size="20pt"></asp:Label>
                 <table border="0" style="width: 96%">
                     <tr>
