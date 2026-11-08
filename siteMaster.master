@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" defaultbutton = "btn_dafault">
 
         <%--share bar--%>
         <asp:Panel ID="panel_bar" runat="server" BackColor="Black" Height="65px" Width="100%" Style="border-radius:40px; display:flex; align-items:center; justify-content:space-between; padding:0 40px; box-sizing:border-box;">
@@ -46,7 +46,9 @@
 
                 <asp:Image ID="signup_icon" runat="server" ImageUrl="images/signin_icon.png" Width="40px" Height="40px" Style="object-fit:contain;" />
 
+                <asp:Button ID="btn_dafault" runat="server" Text="" Width="0px" Height="0px" Visible="false" />
                 <asp:Button ID="btn_logOut" runat="server" Text="Log Out" Width="85px" Height="38px" Visible="false" BackColor="#CAD3DB" Style="border:none; border-radius:25px; cursor:pointer;" OnClick="btn_logOut_Click" />
+                
              </asp:HyperLink>
 
         </asp:Panel>
