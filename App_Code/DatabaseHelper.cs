@@ -267,6 +267,7 @@ public sealed class DatabaseHelper : IDisposable
     // Question: delete (returns affected row count)
     public int DeleteQuestion(int id)
     {
+        DeleteUserAnswerByQuestionID(id);
         return Execute("DELETE FROM dbo.Question WHERE [QuestionsID] = @Id",
             P("@Id", SqlDbType.Int, id));
     }
@@ -334,6 +335,12 @@ public sealed class DatabaseHelper : IDisposable
     {
         return Execute("DELETE FROM dbo.UserAnswer WHERE [UserId] = @userId",
             P("@userId", SqlDbType.Int, userId));
+    }
+
+    public int DeleteUserAnswerByQuestionID(int questionId)
+    {
+        return Execute("DELETE FROM dbo.UserAnswer WHERE [QuestionId] = @questionId",
+            P("@questionId", SqlDbType.Int, questionId));
     }
 
     //sign in by using email
