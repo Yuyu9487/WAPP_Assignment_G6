@@ -28,7 +28,7 @@
                     <td class="right">New Email</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_edit_email" runat="server" TextMode="Email" placeholder="New Email" Width="500px" />
+                        <asp:TextBox ID="txt_edit_email" runat="server" TextMode="Email" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_edit_Email" runat="server" ControlToValidate="txt_edit_email" ErrorMessage="*Missing new email" ForeColor="Red" ValidationGroup="EditEmail"></asp:RequiredFieldValidator>
                         <asp:RegularExpressionValidator ID="validForm_email" runat="server" ErrorMessage="*Invalid email" ForeColor="Red" ValidationGroup="EditEmail" ControlToValidate="txt_edit_email" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
                         <asp:CustomValidator ID="valid_collide_email" runat="server" ControlToValidate="txt_edit_email" ErrorMessage="*Email has been use" ForeColor="Red" OnServerValidate="valid_collide_email_ServerValidate" ValidationGroup="EditEmail"></asp:CustomValidator>
@@ -38,7 +38,7 @@
                     <td class="right">Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" placeholder="Password" Width="500px" />
+                        <asp:TextBox ID="txt_email_password" runat="server" TextMode="Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_email_password" runat="server" ControlToValidate="txt_email_password" ErrorMessage="*Missing password" ForeColor="Red" ValidationGroup="EditEmail"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_email_password" runat="server" ErrorMessage="*Incorrect password" ForeColor="Red" ValidationGroup="EditEmail" ControlToValidate="txt_email_password" OnServerValidate="valid_email_password_ServerValidate"></asp:CustomValidator>
                     </td>
@@ -66,7 +66,7 @@
                     <td class="right">Old Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_old_password" runat="server" TextMode="Password" placeholder="Old Password" Width="500px" />
+                        <asp:TextBox ID="txt_old_password" runat="server" TextMode="Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_edit_oldPassword" runat="server" ControlToValidate="txt_old_password" ErrorMessage="*Missing old password" ForeColor="Red" ValidationGroup="EditPassword"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_edit_oldPassword" runat="server" ControlToValidate="txt_old_password" ErrorMessage="*Incorrect password" ForeColor="Red" OnServerValidate="valid_edit_oldPassword_ServerValidate" ValidationGroup="EditPassword"></asp:CustomValidator>
                     </td>
@@ -75,7 +75,7 @@
                     <td class="right">New Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_new_password" runat="server" placeholder="New Password" TextMode="Password" Width="500px" />
+                        <asp:TextBox ID="txt_new_password" runat="server" TextMode="Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_edit_newPassword" runat="server" ControlToValidate="txt_new_password" ErrorMessage="*Missing new password" ForeColor="Red" ValidationGroup="EditPassword"></asp:RequiredFieldValidator>
                         <asp:CustomValidator ID="valid_edit_newPasswordLen" runat="server" ControlToValidate="txt_old_password" ErrorMessage="*Password length must above 12" ForeColor="Red" OnServerValidate="valid_edit_newPasswordLen_ServerValidate" ValidationGroup="EditPassword"></asp:CustomValidator>
                     </td>
@@ -84,7 +84,7 @@
                     <td class="right">New Re-type Password</td>
                     <td>:</td>
                     <td>
-                        <asp:TextBox ID="txt_confirm_password" runat="server" TextMode="Password" placeholder="Confirm New Password" Width="500px" />
+                        <asp:TextBox ID="txt_confirm_password" runat="server" TextMode="Password" Width="500px" />
                         <asp:RequiredFieldValidator ID="require_edit_newPassword2" runat="server" ControlToValidate="txt_confirm_password" ErrorMessage="*Missing re-type password" ForeColor="Red" ValidationGroup="EditPassword"></asp:RequiredFieldValidator>
                         <asp:CompareValidator ID="valid_password_match" runat="server" ControlToCompare="txt_new_password" ControlToValidate="txt_confirm_password" ErrorMessage="*Passwords are no match" ForeColor="Red" ValidationGroup="EditPassword"></asp:CompareValidator>
                     </td>
