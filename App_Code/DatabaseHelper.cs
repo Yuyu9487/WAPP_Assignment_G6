@@ -119,6 +119,8 @@ public sealed class DatabaseHelper : IDisposable
     // User: delete (returns affected row count)
     public int DeleteUser(int id)
     {
+        DeleteUserAnswerByUserID(id);
+        DeleteHaveBadgeByUserID(id);
         return Execute("DELETE FROM dbo.[User] WHERE [UserId] = @Id",
             P("@Id", SqlDbType.Int, id));
     }
@@ -296,6 +298,11 @@ public sealed class DatabaseHelper : IDisposable
             P("@Id", SqlDbType.Int, id));
     }
 
+    public int DeleteHaveBadgeByUserID(int userId)
+    {
+        return Execute("DELETE FROM dbo.HaveBadge WHERE [UserId] = @userId",
+            P("@userId", SqlDbType.Int, userId));
+    }
 
     // UserAnswer: add (returns new identity ID)
     public int AddUserAnswer(int QuestionId, int UserId, string EnteredAnswer)
@@ -321,6 +328,12 @@ public sealed class DatabaseHelper : IDisposable
     {
         return Execute("DELETE FROM dbo.UserAnswer WHERE [UserAnswerId] = @Id",
             P("@Id", SqlDbType.Int, id));
+    }
+
+    public int DeleteUserAnswerByUserID(int userId)
+    {
+        return Execute("DELETE FROM dbo.UserAnswer WHERE [UserId] = @userId",
+            P("@userId", SqlDbType.Int, userId));
     }
 
     //sign in by using email
